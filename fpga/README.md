@@ -1,4 +1,7 @@
-# FPGA NUC demo: Nexys A7 + VGA
+# Design 1: NUC demo on a VGA monitor (Nexys A7)
+
+> This guide covers the first design only (`rtl/nuc_vga_top.v`). For the whole project, the streaming
+> designs, results and all commands, see the main [README](../README.md).
 
 The FPGA applies **non-uniformity correction** to a real thermal frame, live, pixel by pixel:
 
@@ -96,8 +99,8 @@ python ../sim/check_sim.py sim_frame.txt expected_sw1.png     # expect 0 mismatc
 - ✅ Fixed-point hardware math vs the float NUC: max error 1.5 counts (out of ~3200-5000).
 - ✅ RTL simulation, 100T and 50T, SW0 on and off: **0 mismatching pixels** against the expected
   screens, with the picture rebuilt only from HS/VS like a monitor does.
-- ❌ Not yet synthesised in Vivado: resource use and timing are estimates
-  (100T: about 104 of 135 BRAM36; 50T: about 26 of 75).
+- ✅ Built in Vivado and shown working on the 100T board with a monitor (Nov 2026). The 50T variant
+  was simulated but never built.
 - ⚠️ **Change to the senior's algorithm:** on this clip, pixels that barely changed over the
   sequence (empty sky) got gains of up to 207, which ruined the 256x256 image. The exporter gives
   those pixels offset-only correction (gain = 1); 11,303 of 65,536 pixels for the 256 crop.
@@ -107,4 +110,4 @@ python ../sim/check_sim.py sim_frame.txt expected_sw1.png     # expect 0 mismatc
 - 100 MHz board clock, 25 MHz pixel enable, 640x480@60, 7-stage pipeline (`rtl/nuc_vga_top.v`).
 - Gain: unsigned Q2.15 in 18 bits (range 0..4). Offset: signed 18-bit counts. Raw: 16-bit.
 - Display: 4 bits per colour (the board's VGA DAC limit) → 16 grey levels; window = 1st..99th percentile.
-- Only one frame fits in BRAM. Video needs the DDR2 or streaming over USB-UART (next step).
+- Only one frame fits in BRAM. Video needs the DDR2 or streaming over USB-UART (done in designs 2 and 3).
