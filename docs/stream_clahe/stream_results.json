@@ -1,0 +1,2624 @@
+{
+ "summary": {
+  "design": "nuc_clahe_top",
+  "frames": 200,
+  "pixels_per_frame": 65536,
+  "mismatched_pixels_total": 0,
+  "fpga_clocks_min": 164239,
+  "fpga_clocks_max": 164239,
+  "fpga_ms_per_frame": 1.64239,
+  "fpga_fps": 608.8687826886428,
+  "round_trip_s_mean": 1.0006168600007368,
+  "loop_fps": 0.9829568541577456,
+  "bytes_in_per_frame": 131073,
+  "bytes_out_per_frame": 65549,
+  "baud": 2000000,
+  "pass_clocks_max": [
+   65544,
+   33152,
+   65543
+  ]
+ },
+ "frames": [
+  {
+   "frame": 0,
+   "file": "frame_00000.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000561300010304,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 1,
+   "file": "frame_00001.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000505999996676,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 2,
+   "file": "frame_00002.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0015926000050968,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 3,
+   "file": "frame_00003.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009983999916585,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 4,
+   "file": "frame_00004.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0010373999975855,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 5,
+   "file": "frame_00005.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003392999933567,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 6,
+   "file": "frame_00006.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004731000080938,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 7,
+   "file": "frame_00007.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000539899992873,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 8,
+   "file": "frame_00008.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009389000042574,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 9,
+   "file": "frame_00009.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000868500006618,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 10,
+   "file": "frame_00010.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008727999957046,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 11,
+   "file": "frame_00011.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0007537999917986,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 12,
+   "file": "frame_00012.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008368999988306,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 13,
+   "file": "frame_00013.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0000565999944229,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 14,
+   "file": "frame_00014.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005795999895781,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 15,
+   "file": "frame_00015.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0006514999986393,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 16,
+   "file": "frame_00016.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009210999996867,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 17,
+   "file": "frame_00017.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005105000018375,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 18,
+   "file": "frame_00018.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008709999965504,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 19,
+   "file": "frame_00019.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0001866999955382,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 20,
+   "file": "frame_00020.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003674000035971,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 21,
+   "file": "frame_00021.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0006351000047289,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 22,
+   "file": "frame_00022.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005688999954145,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 23,
+   "file": "frame_00023.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004233000072418,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 24,
+   "file": "frame_00024.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008574999956181,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 25,
+   "file": "frame_00025.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004538000066532,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 26,
+   "file": "frame_00026.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008145999890985,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 27,
+   "file": "frame_00027.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003209999995306,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 28,
+   "file": "frame_00028.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0007250999915414,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 29,
+   "file": "frame_00029.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009313999908045,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 30,
+   "file": "frame_00030.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0006713000038872,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 31,
+   "file": "frame_00031.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000835200000438,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 32,
+   "file": "frame_00032.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0006437999982154,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 33,
+   "file": "frame_00033.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0006216999900062,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 34,
+   "file": "frame_00034.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0010241999989375,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 35,
+   "file": "frame_00035.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0002080999984173,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 36,
+   "file": "frame_00036.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005143000016687,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 37,
+   "file": "frame_00037.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005034000059823,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 38,
+   "file": "frame_00038.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000419600008172,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 39,
+   "file": "frame_00039.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000739600000088,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 40,
+   "file": "frame_00040.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009940000018105,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 41,
+   "file": "frame_00041.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008655999990879,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 42,
+   "file": "frame_00042.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003321999975014,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 43,
+   "file": "frame_00043.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000450899999123,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 44,
+   "file": "frame_00044.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0007286000036402,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 45,
+   "file": "frame_00045.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0006187000108184,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 46,
+   "file": "frame_00046.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009361000120407,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 47,
+   "file": "frame_00047.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.00055140000768,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 48,
+   "file": "frame_00048.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0010812000109581,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 49,
+   "file": "frame_00049.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0007460000051651,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 50,
+   "file": "frame_00050.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.001023200005875,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 51,
+   "file": "frame_00051.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0010018999892054,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 52,
+   "file": "frame_00052.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005647000070894,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 53,
+   "file": "frame_00053.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000635800010059,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 54,
+   "file": "frame_00054.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005119999987073,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 55,
+   "file": "frame_00055.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004099999932805,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 56,
+   "file": "frame_00056.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0002322000073036,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 57,
+   "file": "frame_00057.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000941199992667,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 58,
+   "file": "frame_00058.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0001117999927374,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 59,
+   "file": "frame_00059.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0011407999991206,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 60,
+   "file": "frame_00060.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0006890000076964,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 61,
+   "file": "frame_00061.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008233999978984,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 62,
+   "file": "frame_00062.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008411000017077,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 63,
+   "file": "frame_00063.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003528999950504,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 64,
+   "file": "frame_00064.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0002570999931777,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 65,
+   "file": "frame_00065.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008995999960462,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 66,
+   "file": "frame_00066.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008455999923171,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 67,
+   "file": "frame_00067.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008852000028128,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 68,
+   "file": "frame_00068.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000305199995637,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 69,
+   "file": "frame_00069.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0007857000018703,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 70,
+   "file": "frame_00070.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008191999950213,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 71,
+   "file": "frame_00071.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000875099998666,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 72,
+   "file": "frame_00072.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.00042399999802,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 73,
+   "file": "frame_00073.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008445999992546,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 74,
+   "file": "frame_00074.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000431699998444,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 75,
+   "file": "frame_00075.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003593000001274,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 76,
+   "file": "frame_00076.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003089000092587,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 77,
+   "file": "frame_00077.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009324999991804,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 78,
+   "file": "frame_00078.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0002862999972422,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 79,
+   "file": "frame_00079.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003075999993598,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 80,
+   "file": "frame_00080.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0000843000016175,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 81,
+   "file": "frame_00081.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0001422000059392,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 82,
+   "file": "frame_00082.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008281000045827,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 83,
+   "file": "frame_00083.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000875999990967,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 84,
+   "file": "frame_00084.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000136400005431,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 85,
+   "file": "frame_00085.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004477000038605,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 86,
+   "file": "frame_00086.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0002442999975756,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 87,
+   "file": "frame_00087.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008207999926526,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 88,
+   "file": "frame_00088.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0013610000023618,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 89,
+   "file": "frame_00089.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003657000052044,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 90,
+   "file": "frame_00090.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0002028000017162,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 91,
+   "file": "frame_00091.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003769000031753,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 92,
+   "file": "frame_00092.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000872899996466,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 93,
+   "file": "frame_00093.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008865999989212,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 94,
+   "file": "frame_00094.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.00017719999596,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 95,
+   "file": "frame_00095.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000568799994653,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 96,
+   "file": "frame_00096.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009455000108574,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 97,
+   "file": "frame_00097.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0002979999990202,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 98,
+   "file": "frame_00098.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000281400003587,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 99,
+   "file": "frame_00099.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005642000032822,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 100,
+   "file": "frame_00100.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003476000129012,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 101,
+   "file": "frame_00101.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009374999935972,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 102,
+   "file": "frame_00102.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009985000069719,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 103,
+   "file": "frame_00103.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000730300002033,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 104,
+   "file": "frame_00104.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005003999976907,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 105,
+   "file": "frame_00105.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0001701999863144,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 106,
+   "file": "frame_00106.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0006990999972913,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 107,
+   "file": "frame_00107.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0011478000087664,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 108,
+   "file": "frame_00108.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0007607000006828,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 109,
+   "file": "frame_00109.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0002114999952028,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 110,
+   "file": "frame_00110.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009197000035783,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 111,
+   "file": "frame_00111.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0010087000118801,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 112,
+   "file": "frame_00112.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005422000103863,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 113,
+   "file": "frame_00113.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009869999921648,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 114,
+   "file": "frame_00114.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0002240000030724,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 115,
+   "file": "frame_00115.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003216999903088,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 116,
+   "file": "frame_00116.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0006607999966945,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 117,
+   "file": "frame_00117.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0006673999887425,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 118,
+   "file": "frame_00118.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000471599996672,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 119,
+   "file": "frame_00119.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000281000000541,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 120,
+   "file": "frame_00120.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0006526999932248,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 121,
+   "file": "frame_00121.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000981999997748,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 122,
+   "file": "frame_00122.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.001324900003965,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 123,
+   "file": "frame_00123.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003962000046158,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 124,
+   "file": "frame_00124.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0002976000105264,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 125,
+   "file": "frame_00125.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008204000041587,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 126,
+   "file": "frame_00126.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000841600005515,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 127,
+   "file": "frame_00127.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0007337999995798,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 128,
+   "file": "frame_00128.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000771300008637,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 129,
+   "file": "frame_00129.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004071000003023,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 130,
+   "file": "frame_00130.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004872000135947,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 131,
+   "file": "frame_00131.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004665000014938,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 132,
+   "file": "frame_00132.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003489000082482,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 133,
+   "file": "frame_00133.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009282000100939,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 134,
+   "file": "frame_00134.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005515000084415,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 135,
+   "file": "frame_00135.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000700999997207,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 136,
+   "file": "frame_00136.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0007715000101598,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 137,
+   "file": "frame_00137.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004560000088532,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 138,
+   "file": "frame_00138.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000935300005949,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 139,
+   "file": "frame_00139.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0002547000040067,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 140,
+   "file": "frame_00140.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005466000002343,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 141,
+   "file": "frame_00141.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0007103999960236,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 142,
+   "file": "frame_00142.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003036999987671,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 143,
+   "file": "frame_00143.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000956000003498,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 144,
+   "file": "frame_00144.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005162000015844,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 145,
+   "file": "frame_00145.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009219999919878,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 146,
+   "file": "frame_00146.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0000851999939186,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 147,
+   "file": "frame_00147.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0012433000083547,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 148,
+   "file": "frame_00148.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0010261999996146,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 149,
+   "file": "frame_00149.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005575000104727,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 150,
+   "file": "frame_00150.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0002549999917392,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 151,
+   "file": "frame_00151.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009946999925887,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 152,
+   "file": "frame_00152.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0002526000025682,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 153,
+   "file": "frame_00153.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0006357999955071,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 154,
+   "file": "frame_00154.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0006726999999955,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 155,
+   "file": "frame_00155.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004462000069907,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 156,
+   "file": "frame_00156.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003446999908192,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 157,
+   "file": "frame_00157.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003122000052826,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 158,
+   "file": "frame_00158.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008794000023045,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 159,
+   "file": "frame_00159.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000443400000222,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 160,
+   "file": "frame_00160.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008747999963816,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 161,
+   "file": "frame_00161.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003011000080733,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 162,
+   "file": "frame_00162.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0006338999955915,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 163,
+   "file": "frame_00163.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008984000014607,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 164,
+   "file": "frame_00164.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009561000042595,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 165,
+   "file": "frame_00165.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000797100001364,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 166,
+   "file": "frame_00166.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0002332000003662,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 167,
+   "file": "frame_00167.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004576000064844,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 168,
+   "file": "frame_00168.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004646000015782,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 169,
+   "file": "frame_00169.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003777999954764,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 170,
+   "file": "frame_00170.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004928999987897,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 171,
+   "file": "frame_00171.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0007481999928132,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 172,
+   "file": "frame_00172.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005615999980364,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 173,
+   "file": "frame_00173.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0001389000099152,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 174,
+   "file": "frame_00174.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.00075169999036,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 175,
+   "file": "frame_00175.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004890999989584,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 176,
+   "file": "frame_00176.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0011036000068998,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 177,
+   "file": "frame_00177.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0008687999943504,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 178,
+   "file": "frame_00178.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003562000056263,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 179,
+   "file": "frame_00179.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0002926000015577,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 180,
+   "file": "frame_00180.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004894000012428,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 181,
+   "file": "frame_00181.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005725000082748,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 182,
+   "file": "frame_00182.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003864000027534,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 183,
+   "file": "frame_00183.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0007815000135452,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 184,
+   "file": "frame_00184.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0009567000088282,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 185,
+   "file": "frame_00185.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003096000000369,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 186,
+   "file": "frame_00186.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005105000018375,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 187,
+   "file": "frame_00187.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005697000015061,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 188,
+   "file": "frame_00188.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003008999919984,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 189,
+   "file": "frame_00189.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0001840999902925,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 190,
+   "file": "frame_00190.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0010095000034198,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 191,
+   "file": "frame_00191.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0004711999936262,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 192,
+   "file": "frame_00192.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0003132999991067,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 193,
+   "file": "frame_00193.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.000396700008423,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 194,
+   "file": "frame_00194.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0001909999991767,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 195,
+   "file": "frame_00195.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0010584000119707,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 196,
+   "file": "frame_00196.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0007389000093099,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 197,
+   "file": "frame_00197.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0005588000058196,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 198,
+   "file": "frame_00198.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0007943000091473,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  },
+  {
+   "frame": 199,
+   "file": "frame_00199.png",
+   "fpga_clocks": 164239,
+   "fpga_ms": 1.64239,
+   "round_trip_s": 1.0001521999947727,
+   "mismatched_pixels": 0,
+   "pass_clocks": [
+    65544,
+    33152,
+    65543
+   ]
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Real-Time NUC on FPGA: Timing Proof of Concept</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #1a1a1a; line-height: 1.4; }
+  h1 { font-size: 20pt; margin: 0 0 4px; color: #0b5d3b; }
+  h2 { font-size: 13.5pt; color: #0b5d3b; border-bottom: 2px solid #0b5d3b; padding-bottom: 2px; margin: 20px 0 8px; }
+  h3 { font-size: 11pt; margin: 14px 0 6px; }
+  .sub { color: #555; margin-bottom: 12px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 9.5pt; }
+  th, td { border: 1px solid #bbb; padding: 4px 6px; text-align: left; vertical-align: top; }
+  th { background: #e8f2ec; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .ok { color: #0b6b2e; font-weight: 600; }
+  .bad { color: #b00020; font-weight: 600; }
+  .box { border: 2px solid #0b5d3b; background: #f2f8f4; padding: 8px 12px; margin: 10px 0; }
+  .note { border-left: 4px solid #c58a00; background: #fff8e6; padding: 6px 10px; margin: 8px 0; font-size: 9.5pt; }
+  code, pre { font-family: Consolas, monospace; font-size: 9pt; }
+  pre { background: #f4f4f4; padding: 6px 8px; white-space: pre-wrap; }
+  figure { margin: 8px 0; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; border: 1px solid #ccc; }
+  figcaption { font-size: 9pt; color: #444; margin-top: 3px; }
+  .two { display: flex; gap: 10px; } .two figure { flex: 1; }
+  .pb { page-break-before: always; }
+  ul { margin: 4px 0 8px 18px; padding: 0; }
+</style>
+</head>
+<body>
+
+<h1>Real-Time Non-Uniformity Correction on FPGA</h1>
+<div class="sub">Timing proof of concept on the Digilent Nexys A7-100T &nbsp;|&nbsp; 12 November 2026</div>
+
+<div class="box">
+  <b>Question:</b> can the FPGA apply NUC to a thermal frame within one frame period at 30 fps (33.33 ms)?<br>
+  <b>Answer: yes.</b> The NUC datapath corrects <b>one pixel per clock</b> with a <b>7-clock latency</b>.
+  <ul>
+    <li><b>On the board now:</b> a 256&times;256 frame is corrected and displayed every <b>16.8 ms (59.52 fps)</b>,
+        1.98&times; faster than the 30 fps requirement.</li>
+    <li><b>Hardware limit:</b> Vivado timing closure at <b>100 MHz</b> (WNS +0.184 ns) means a full
+        640&times;512 sensor frame takes <b>3.28 ms</b>, i.e. <b>9.8%</b> of the 33.33 ms budget (up to ~305 fps).</li>
+    <li><b>Correctness:</b> RTL simulation output matches the Python fixed-point model on
+        <b>all 307,200 screen pixels (0 mismatches)</b>, at both the 25 MHz and the 100 MHz pixel rate.</li>
+  </ul>
+</div>
+
+<h2>1. What runs where</h2>
+<table>
+  <tr><th style="width:22%">Part</th><th>What it does</th><th style="width:22%">When / how often</th></tr>
+  <tr><td><b>Calibration</b><br>(Python, laptop)</td>
+      <td>Scene-based two-point NUC from the project's <code>NUC</code> repository (<code>SceneBasedTwoPointNUC</code>, default
+      settings) over 200 raw frames. Per pixel: sort its 200 readings, split into 20 regions, choose a dark and a bright region, then
+      <code>gain = (p<sub>j</sub>&minus;p<sub>i</sub>)/(q<sub>j</sub>&minus;q<sub>i</sub>)</code>,
+      <code>offset = p<sub>i</sub> &minus; gain&middot;q<sub>i</sub></code>.
+      Safeguard: pixels with too little temporal spread (static sky) get offset-only correction (11,303 of 65,536 pixels).
+      Gain is quantised to Q2.15 (18 bit) and offset to a signed 18-bit integer.</td>
+      <td>Once, offline (~8 s on a laptop for 200 frames, including file loading)</td></tr>
+  <tr><td><b>Correction</b><br>(FPGA, real time)</td>
+      <td><code>corrected = (raw &times; gain) &gt;&gt; 15 + offset</code> for every pixel, in a DSP48 multiplier,
+      followed by display scaling to 16 grey levels for VGA.</td>
+      <td>Every pixel of every frame</td></tr>
+</table>
+
+<h3>FPGA pipeline (one new pixel enters every pixel clock)</h3>
+<table>
+  <tr><th style="width:8%">Stage</th><th>Operation</th><th style="width:30%">FPGA resource</th></tr>
+  <tr><td class="n">1</td><td>Screen position &rarr; image address {y, x}</td><td>LUTs, flip-flops</td></tr>
+  <tr><td class="n">2</td><td>Read raw (16 bit), gain (18 bit), offset (18 bit)</td><td>3 block-RAM ROMs</td></tr>
+  <tr><td class="n">3</td><td>raw &times; gain (17&times;18 signed)</td><td>DSP48E1 multiplier</td></tr>
+  <tr><td class="n">4</td><td>&gt;&gt;15, + offset &rarr; corrected pixel</td><td>adder</td></tr>
+  <tr><td class="n">5</td><td>SW0 selects raw or corrected; subtract display window low</td><td>multiplexer, subtractor</td></tr>
+  <tr><td class="n">6</td><td>&times; display window scale</td><td>DSP48E1 multiplier</td></tr>
+  <tr><td class="n">7</td><td>Clamp to 0&ndash;15, drive VGA pins (sync delayed by the same 7 stages)</td><td>LUTs, I/O flip-flops</td></tr>
+</table>
+
+<h2 class="pb">2. Timing results</h2>
+
+<h3>2.1 Cycle-accurate RTL simulation (Icarus Verilog 12)</h3>
+<p>The testbench simulates the exact RTL loaded on the board. It rebuilds the picture only from the HS/VS sync pulses,
+as a monitor does, and measures time with the simulator clock (10 ns period = 100 MHz board oscillator).
+Mode B forces the pixel enable high, so the same datapath accepts a new pixel every 100 MHz clock. That is not a valid VGA
+signal, but it proves the pipeline's throughput.</p>
+<table>
+  <tr><th>Measured quantity</th><th>A: as on the board<br>(25 MHz pixel rate)</th><th>B: datapath at 100 MHz<br>(1 pixel / clock)</th></tr>
+  <tr><td>Time per pixel</td><td class="n">40.0 ns</td><td class="n">10.0 ns</td></tr>
+  <tr><td>Frame period (VS to VS, 800&times;525 incl. blanking)</td><td class="n"><b>16.800 ms (59.52 fps)</b></td><td class="n">4.200 ms (238.10 fps)</td></tr>
+  <tr><td>Latency, pixel in &rarr; pixel out</td><td class="n">280 ns (7 clocks)</td><td class="n">70 ns (7 clocks)</td></tr>
+  <tr><td>NUC-corrected pixels per frame</td><td class="n">65,536</td><td class="n">65,536</td></tr>
+  <tr><td>First to last corrected pixel (inside the scan)</td><td class="n">8.170 ms</td><td class="n">2.043 ms</td></tr>
+  <tr><td>Pure NUC compute for 65,536 pixels</td><td class="n">2.621 ms</td><td class="n">0.655 ms</td></tr>
+  <tr><td>Output vs expected screen (SW0 up and down)</td><td class="n ok">0 / 307,200 mismatches</td><td class="n ok">0 / 307,200 mismatches</td></tr>
+  <tr><td>Colour during blanking / R&ne;G&ne;B errors</td><td class="n ok">0</td><td class="n ok">0</td></tr>
+</table>
+
+<h3>2.2 Vivado implementation (Vivado 2026.1, part xc7a100tcsg324-1)</h3>
+<table>
+  <tr><th>Check</th><th>Result</th></tr>
+  <tr><td>Clock constraint</td><td>100 MHz on every register-to-register path (10 ns)</td></tr>
+  <tr><td>Worst negative slack (WNS)</td><td class="ok">+0.184 ns, timing met</td></tr>
+  <tr><td>Estimated maximum clock</td><td>1 / (10 &minus; 0.184) ns &asymp; <b>101.9 MHz</b></td></tr>
+  <tr><td>Build messages</td><td class="ok">0 errors, 0 critical warnings, 0 warnings</td></tr>
+  <tr><td>Programming</td><td class="ok">"Programmed xc7a100t_0", end of startup status HIGH</td></tr>
+  <tr><td>Resource use</td><td>Estimate: ~104 of 135 block-RAM tiles (36 Kb), 2 of 240 DSP48 slices.
+      <i>Exact figures will come from <code>out/utilization.txt</code>.</i></td></tr>
+</table>
+<p>Because the pixel enable only gates registers, these 10 ns paths are the same ones a 1-pixel-per-clock design would use.
+The 100 MHz result therefore applies directly to mode B.</p>
+
+<h3>2.3 30 fps budget for real sensor sizes (1 pixel per clock, compute only)</h3>
+<table>
+  <tr><th>Frame size</th><th>Pixels</th><th>Time @ 25 MHz</th><th>% of 33.33 ms</th><th>Time @ 100 MHz</th><th>% of 33.33 ms</th><th>Max fps @ 100 MHz</th></tr>
+  <tr><td>256&times;256 (this demo)</td><td class="n">65,536</td><td class="n">2.62 ms</td><td class="n ok">7.9%</td><td class="n">0.66 ms</td><td class="n ok">2.0%</td><td class="n">1,526</td></tr>
+  <tr><td>640&times;480 (Lynred ATTO640, project target)</td><td class="n">307,200</td><td class="n">12.29 ms</td><td class="n ok">36.9%</td><td class="n">3.07 ms</td><td class="n ok">9.2%</td><td class="n">326</td></tr>
+  <tr><td>640&times;512 (BU-TIV dataset used)</td><td class="n">327,680</td><td class="n">13.11 ms</td><td class="n ok">39.3%</td><td class="n">3.28 ms</td><td class="n ok">9.8%</td><td class="n">305</td></tr>
+  <tr><td>1024&times;1024 (largest BU-TIV)</td><td class="n">1,048,576</td><td class="n">41.94 ms</td><td class="n bad">125.8%</td><td class="n">10.49 ms</td><td class="n ok">31.5%</td><td class="n">95</td></tr>
+</table>
+<div class="note">These are compute times for the correction itself. A live system also needs time to receive pixels
+from the sensor and to read the per-pixel gain/offset tables from DDR2 memory (Section 5). Sensors stream pixels at their own rate, so
+the FPGA only has to keep up with that rate, which a 1-pixel-per-clock pipeline does.</div>
+
+<h2 class="pb">3. Results on the board</h2>
+<div class="two">
+  <figure><img src="img/vivado_build_done.png"><figcaption>Vivado build: bitstream written, 0 errors / 0 warnings, WNS = 0.184 ns</figcaption></figure>
+</div>
+<figure><img src="img/vivado_programmed_console.png"><figcaption>Vivado Hardware Manager: xc7a100t programmed over USB-JTAG (Digilent cable 210292BB31B2A)</figcaption></figure>
+<figure><img src="img/monitor_sw0_down.jpg" style="max-height:360px"><figcaption>Board output on a VGA monitor with SW0 down: both panes show the raw frame, with vertical fixed-pattern streaks
+(the widescreen monitor stretches the 640&times;480 image horizontally).</figcaption></figure>
+
+<h3>Expected output (bit-exact match in simulation)</h3>
+<div class="two">
+  <figure><img src="img/sim_sw0.png"><figcaption>SW0 down: left = raw, right = raw</figcaption></figure>
+  <figure><img src="img/sim_sw1.png"><figcaption>SW0 up: left = raw, right = NUC-corrected (streaks removed)</figcaption></figure>
+</div>
+<p>Image quality on the displayed frame (frame 100, 256&times;256 crop): column MAD 0.000846 &rarr; <b>0.000428</b>,
+row MAD 0.000506 &rarr; <b>0.000424</b> (metrics from the <code>NUC</code> repository, lower is better).
+The fixed-point FPGA arithmetic differs from the floating-point algorithm by at most 1.54 counts (mean 0.50) on a signal of ~3,200&ndash;5,000 counts.</p>
+
+<h2 class="pb">4. Board details: Digilent Nexys A7-100T</h2>
+<p>Sources: Digilent Nexys A7 Reference Manual and the official <code>Nexys-A7-100T-Master.xdc</code>. The chip marking
+"ARTIX-7 100T CSG324" was checked on the board itself.</p>
+<table>
+  <tr><th style="width:28%">Item</th><th>Specification</th></tr>
+  <tr><td>FPGA</td><td>AMD/Xilinx Artix-7 <b>XC7A100T-1CSG324C</b></td></tr>
+  <tr><td>Logic</td><td>15,850 slices = 63,400 six-input LUTs, 126,800 flip-flops</td></tr>
+  <tr><td>Block RAM</td><td>4,860 Kbit (135 &times; 36 Kbit blocks)</td></tr>
+  <tr><td>DSP slices</td><td>240 (DSP48E1)</td></tr>
+  <tr><td>Clock management</td><td>6 clock management tiles, each with a PLL; internal clocks above 450 MHz</td></tr>
+  <tr><td>Board oscillator</td><td>100 MHz (pin E3)</td></tr>
+  <tr><td>External memory</td><td>128 MiB DDR2 (ISSI IS43DR16640 on this board, 64M&times;16, MIG at 650 MT/s; the manual lists the equivalent Micron MT47H64M16HR); 16 MiB Quad-SPI flash for non-volatile configuration</td></tr>
+  <tr><td>USB-JTAG / UART</td><td>FTDI FT2232HQ on micro-USB port J6 "PROG UART"; also powers the board</td></tr>
+  <tr><td>Video</td><td>VGA, 12-bit colour (4 bits per channel, resistor DAC) &rarr; 16 grey levels</td></tr>
+  <tr><td>User I/O</td><td>16 slide switches, 16 LEDs, 2 RGB LEDs, 8-digit seven-segment display, 5 push-buttons + CPU reset</td></tr>
+  <tr><td>Other peripherals</td><td>10/100 Ethernet (SMSC LAN8720A), USB HID host (Microchip PIC24FJ128), microSD slot,
+      ADXL362 accelerometer, ADT7420 temperature sensor, ADMP421 microphone, PWM mono audio out,
+      5 Pmod ports (JA, JB, JC, JD, XADC)</td></tr>
+  <tr><td>Power</td><td>USB or 4.5&ndash;5.5 V external supply (selected by jumper JP3)</td></tr>
+</table>
+
+<h3>Board configuration used in this demo</h3>
+<table>
+  <tr><th style="width:28%">Setting</th><th>Value</th></tr>
+  <tr><td>JP3 (power source)</td><td>USB</td></tr>
+  <tr><td>JP1 (mode)</td><td>Any position (JTAG programming works regardless)</td></tr>
+  <tr><td>Programming</td><td>Volatile JTAG load of <code>nuc_demo.bit</code> through J6 (lost at power-off)</td></tr>
+  <tr><td>Clock</td><td>100 MHz system clock; 25 MHz pixel enable &rarr; 640&times;480 @ 59.52 Hz VGA</td></tr>
+</table>
+
+<h3>Pins used</h3>
+<table>
+  <tr><th>Signal</th><th>FPGA pin</th><th>Function</th></tr>
+  <tr><td>CLK100MHZ</td><td>E3</td><td>100 MHz oscillator</td></tr>
+  <tr><td>SW0</td><td>J15</td><td>Raw / NUC select (right pane)</td></tr>
+  <tr><td>LED0</td><td>H17</td><td>Shows SW0</td></tr>
+  <tr><td>VGA_R[3:0]</td><td>A4, C5, B4, A3</td><td>Red (MSB first)</td></tr>
+  <tr><td>VGA_G[3:0]</td><td>A6, B6, A5, C6</td><td>Green</td></tr>
+  <tr><td>VGA_B[3:0]</td><td>D8, D7, C7, B7</td><td>Blue</td></tr>
+  <tr><td>VGA_HS / VGA_VS</td><td>B11 / B12</td><td>Sync, active low</td></tr>
+</table>
+<figure><img src="img/board_marked.jpg" style="max-height:420px"><figcaption>The board used, with power, programming, VGA, DONE LED and SW0 marked</figcaption></figure>
+
+<h2 class="pb">5. Limitations and next steps</h2>
+<ul>
+  <li><b>Still frame, not live video.</b> One 256&times;256 frame and its gain/offset tables are stored in on-chip block RAM.
+      That uses most of it: a full 640&times;512 frame's gain + offset tables need 11.8 Mbit, against 4.86 Mbit of block RAM.</li>
+  <li><b>Full resolution needs DDR2.</b> At 640&times;512 and 30 fps, reading raw + gain + offset and writing the result is about
+      9 bytes per pixel, roughly 88 MB/s. That is ~7% of the DDR2's 1.3 GB/s peak (650 MT/s &times; 16 bit). This is an estimate; the memory controller is not implemented yet.</li>
+  <li><b>Calibration is offline.</b> The two-point gain/offset are computed once in Python. The repository's adaptive methods
+      (constant-statistics, LMS) update gain/offset every frame. Moving them onto the FPGA is the natural next step for a fully real-time system.</li>
+  <li><b>Safeguard added to the algorithm.</b> On this sequence the original two-point method produced gains up to 207 for static-sky pixels.
+      Those pixels use offset-only correction (<code>--min-spread 0</code> reproduces the original algorithm exactly).</li>
+  <li><b>Next:</b> stream frames from the PC over USB-UART or Ethernet, keep tables in DDR2, run at 640&times;512, and measure fps on the board with an on-chip frame counter.</li>
+</ul>
+
+<h2>6. Reproducing</h2>
+<pre>python -I fpga_nuc_demo/python/export_mem.py --data &lt;raw PNG folder&gt; --board 100t   # calibration -> .mem files
+cd fpga_nuc_demo/gen
+iverilog -g2005 -I . -o ../sim/tb.vvp ../sim/tb.v ../rtl/nuc_vga_top.v
+vvp -n ../sim/tb.vvp +sw=1          # as on the board  (prints TIMING lines)
+vvp -n ../sim/tb.vvp +sw=1 +fast    # datapath at 100 MHz
+python ../sim/check_sim.py sim_frame.txt expected_sw1.png
+vivado -mode batch -source build.tcl ; vivado -mode batch -source program.tcl</pre>
+<p style="font-size:9pt;color:#555">Data: BU-TIV benchmark (Boston University), sequence davis-2008 seq2 camB, raw 16-bit PNG, 200 frames, 640&times;512, centre crop 256&times;256.</p>
+
+</body>
+</html>

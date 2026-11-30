@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thermal NUC on FPGA: Project Report</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  img { max-width: 100%; }
+  tr, img, .cap, table, .keep { page-break-inside: avoid; }
+  h2 { page-break-after: avoid; }
+  body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; }
+  h1 { font-size: 20pt; color: #0b5d3b; }
+  h2 { font-size: 14pt; color: #0b5d3b; margin-top: 18pt; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #999; padding: 3pt 5pt; vertical-align: top; font-size: 10pt; }
+  th { background: #e8f2ec; }
+  .cap { font-size: 9pt; color: #555; }
+</style>
+</head>
+<body>
+
+<h1>Thermal NUC on FPGA: Project Report</h1>
+<p class="cap">13 November 2026 · Digilent Nexys A7-100T · BU-TIV thermal data</p>
+
+<h2>1. Summary</h2>
+<p>The Nexys A7-100T corrects 16-bit thermal frames in hardware, one pixel per 100 MHz clock: corrected = gain × raw + offset for every pixel. The per-pixel gain and offset are still computed (calibrated) on the laptop, and the board now corrects real frames streamed from the laptop and sends them back: on 13 November 2026, all 200 frames came back correct to the pixel, each corrected in 0.655 ms of FPGA time. CLAHE now also runs on the FPGA: identical to OpenCV's CLAHE on all 200 frames, with NUC plus CLAHE taking 1.642 ms per frame (609 fps).</p>
+<table>
+  <tr><th>Question</th><th>Answer today</th><th>Next</th></tr>
+  <tr><td>Is it just a static image?</td><td>Not any more. The VGA demo held one frame in on-chip memory and recomputed its correction 59.5 times a second. In the streaming test the laptop sent all 200 frames of the sequence one after another, and the board corrected each one.</td><td>Done on the board (Section 5).</td></tr>
+  <tr><td>Does it send data back to the computer?</td><td>Yes, in the streaming test: every corrected frame and the FPGA's clock count for it come back to the laptop over USB-UART. (In the VGA demo it did not; the image went only to the monitor.)</td><td>Done (Section 5). A faster link, such as Ethernet, is next.</td></tr>
+  <tr><td>Is calibration done on the FPGA or the laptop?</td><td>On the laptop: two-point scene-based NUC in Python over 200 frames. The FPGA only applies the result.</td><td>Move calibration onto the FPGA (Section 8).</td></tr>
+  <tr><td>Does it meet 30 fps (33.3 ms per frame)?</td><td>Yes, measured on the board: correcting a 256×256 frame takes 65,540 clocks = 0.655 ms, about 1,526 frames per second; a 640×512 frame would take about 3.3 ms.</td><td>Measured (Section 5).</td></tr>
+</table>
+
+<h2>2. Board and setup</h2>
+<p>All work runs on a Digilent Nexys A7-100T; the photo labels every part and FPGA pin the designs use.</p>
+<p><img src="img/board_annotated.jpg" width="600"></p>
+<p class="cap">Figure 1. The board used, with each part's purpose and FPGA pins.</p>
+<table>
+  <tr><th>Item</th><th>Value</th></tr>
+  <tr><td>FPGA</td><td>AMD Artix-7 XC7A100T-1CSG324C: 63,400 LUTs, 126,800 flip-flops, 4,860 Kb block RAM (135 × 36 Kb), 240 DSP48E1 slices</td></tr>
+  <tr><td>Clock</td><td>100 MHz oscillator on pin E3</td></tr>
+  <tr><td>Memory</td><td>128 MiB DDR2, ISSI IS43DR16640 on this board (the Digilent manual lists the equivalent Micron MT47H64M16HR); 16 MiB Quad-SPI flash</td></tr>
+  <tr><td>Link to the laptop</td><td>One micro-USB cable (J6, FTDI FT2232HQ): JTAG programming, 5 V power, and a USB-UART channel</td></tr>
+  <tr><td>Settings used</td><td>JP3 on USB power; JP1 mode jumper in any position (JTAG always works)</td></tr>
+  <tr><td>Tools</td><td>Vivado 2026.1 (free BASIC licence), Icarus Verilog 12 for simulation, Python 3.12</td></tr>
+</table>
+<p class="cap">Sources: Digilent Nexys A7 reference manual (digilent.com/reference/programmable-logic/nexys-a7/reference-manual); Digilent Nexys-A7-100T master XDC (github.com/Digilent/digilent-xdc); chip markings read from the board.</p>
+
+<h2>3. How it works</h2>
+<p>NUC has two parts: calibration finds a gain and an offset for every pixel, and correction applies corrected = gain × raw + offset to every pixel of every frame. Today calibration runs on the laptop and correction on the FPGA.</p>
+<p><img src="img/system_diagram.png" width="600"></p>
+<p class="cap">Figure 2. System overview: the laptop computes gain and offset once; the FPGA applies them to every pixel, and in the streaming design sends each corrected frame back.</p>
+<ol>
+  <li><b>Calibration (laptop, Python).</b> The senior team's two-point scene-based NUC (SceneBasedTwoPointNUC, default settings) runs on 200 raw BU-TIV frames (davis-2008 seq2 camB, 640×512, centre crop 256×256). Each pixel's 200 readings are sorted; a dark and a bright region of the sorted readings give gain = (p_j − p_i)/(q_j − q_i) and offset = p_i − gain · q_i. Safeguard added: pixels that barely changed over the sequence (static sky) got gains up to 207, so they get offset-only correction (gain = 1). That affects 11,303 of 65,536 pixels.</li>
+  <li><b>Export.</b> Gain and offset are rounded to fixed point and written as memory files that Vivado builds into the FPGA's block RAM.</li>
+  <li><b>Correction (FPGA).</b> A pipeline takes a new pixel every clock: address, memory read, multiply (one DSP48 slice), add, raw/corrected select, display scaling, output.</li>
+</ol>
+<table>
+  <tr><th>Signal</th><th>Format</th><th>Range</th></tr>
+  <tr><td>Raw pixel</td><td>unsigned 16 bit</td><td>0 to 65,535 counts (this data: about 3,200 to 5,000)</td></tr>
+  <tr><td>Gain</td><td>unsigned Q2.15 in 18 bits</td><td>0 to 3.99997 (this data: 0.42 to 2.0)</td></tr>
+  <tr><td>Offset</td><td>signed 18 bit</td><td>−131,072 to 131,071 counts</td></tr>
+  <tr><td>Corrected</td><td>signed 21 bit, (raw · gain) &gt;&gt; 15 + offset</td><td>clamped to 0 to 65,535 when sent back</td></tr>
+</table>
+<p>The fixed-point result differs from the floating-point algorithm by at most 1.54 counts (mean 0.50).</p>
+<table>
+  <tr><th>File</th><th>Role</th></tr>
+  <tr><td>NUC/algorithms/*.py</td><td>The six NUC algorithms from the senior team</td></tr>
+  <tr><td>fpga_nuc_demo/python/export_mem.py</td><td>Calibration on the laptop, fixed-point export, expected output images</td></tr>
+  <tr><td>fpga_nuc_demo/python/bench_all.py, clahe_model.py, stream_test.py</td><td>Runs and scores all six algorithms; integer CLAHE model proven equal to OpenCV's; board test that streams frames and checks every pixel</td></tr>
+  <tr><td>fpga_nuc_demo/rtl/nuc_vga_top.v</td><td>VGA demo: stored frame, correction pipeline, VGA output, on-board timing counter on the 7-segment display</td></tr>
+  <tr><td>fpga_nuc_demo/rtl/nuc_uart_top.v, nuc_clahe_top.v, uart.v</td><td>Streaming designs, frames in and out over USB-UART with clock counters: NUC only (nuc_uart_top.v) and NUC + CLAHE (nuc_clahe_top.v); uart.v holds the UART</td></tr>
+  <tr><td>fpga_nuc_demo/constraints/*.xdc</td><td>Pin maps</td></tr>
+  <tr><td>fpga_nuc_demo/build.tcl, program.tcl</td><td>Vivado build and JTAG programming</td></tr>
+  <tr><td>fpga_nuc_demo/sim/</td><td>Testbenches; every simulated pixel is compared with the Python model</td></tr>
+</table>
+
+<h2>4. Results on the board (VGA demo)</h2>
+<p>The VGA demo ran on the board in the lab on 12 November 2026: SW0 switches the right half of the screen between the raw frame and the NUC-corrected frame, and the vertical fixed-pattern stripes disappear. The photos were taken there; no monitor is available now, so later tests send results back to the laptop instead.</p>
+<p><img src="img/monitor_sw0_down.jpg" width="520"></p>
+<p class="cap">Figure 3. Board output on the lab monitor with SW0 down: the raw frame in both halves; the vertical stripes are the fixed-pattern noise. (The widescreen monitor stretches the 640×480 picture.)</p>
+<table>
+  <tr><td style="border:none"><img src="img/sim_sw0.png" width="310"></td><td style="border:none"><img src="img/sim_sw1.png" width="310"></td></tr>
+  <tr><td style="border:none" class="cap">SW0 down: raw | raw</td><td style="border:none" class="cap">SW0 up: raw | NUC-corrected, stripes removed</td></tr>
+</table>
+<p class="cap">Figure 4. The exact screen the design produces, from simulation (identical pixel for pixel to the Python model).</p>
+<p><img src="img/vivado_programmed_console.png" width="600"></p>
+<p class="cap">Figure 5. Vivado Hardware Manager: the XC7A100T programmed over USB-JTAG.</p>
+<table>
+  <tr><th>Quantity</th><th>Value</th><th>How it was obtained</th></tr>
+  <tr><td>Display frame period</td><td>16.80 ms (59.52 fps)</td><td>Cycle-accurate simulation of the exact design</td></tr>
+  <tr><td>Time per pixel</td><td>40 ns on the board (25 MHz pixel rate); 10 ns at full 100 MHz speed</td><td>Simulation</td></tr>
+  <tr><td>Latency, pixel in to pixel out</td><td>7 clocks (280 ns at 25 MHz)</td><td>Simulation</td></tr>
+  <tr><td>Output vs Python model</td><td>0 of 307,200 screen pixels differ</td><td>Simulation</td></tr>
+  <tr><td>Timing at 100 MHz</td><td>met: worst slack +0.159 ns (+0.184 ns in the lab build)</td><td>Vivado 2026.1</td></tr>
+  <tr><td>Resources</td><td>18,824 LUTs (29.7%), 62 of 135 block RAMs, 2 of 240 DSP slices</td><td>Vivado 2026.1</td></tr>
+  <tr><td>Runs on the board</td><td>yes: programmed over USB-JTAG, image on the monitor, SW0 works</td><td>Lab test</td></tr>
+</table>
+<p>Part of the stored frame was built from LUTs instead of block RAM, which explains the 18,824 LUTs: Vivado moved the memory's output register into the DSP multiplier, which forces the memory into LUTs. An extra register between memory and multiplier fixes it: with it, the streaming design uses 242 LUTs and keeps all its memories in block RAM (Section 5). The VGA design will be rebuilt with the same change.</p>
+<p>The display design also has an on-board timing counter: the 7-segment display shows the measured frame period in microseconds (F 16800) or the pixels corrected per frame (P 65536). It passes simulation but was not yet tried on the board.</p>
+
+<h2>5. Streaming test over USB-UART</h2>
+<p>The streaming design answers the first two questions: the laptop sends real frames one at a time, the FPGA corrects each one and sends it back with its measured processing time. It ran on the board on 13 November 2026: 200 frames streamed, all 13,107,200 returned pixels matched the fixed-point model, and the FPGA counted 65,540 clocks for every frame.</p>
+<ol>
+  <li>The laptop sends a start byte (0xA5) and one 256×256 raw frame, 16-bit, over USB-UART at 2 Mbaud.</li>
+  <li>The FPGA stores the frame in block RAM, then corrects it one pixel per 100 MHz clock and writes it back in place. An on-chip counter counts the clocks of this pass.</li>
+  <li>The FPGA sends back a start byte (0x5A), the 4-byte clock count and the corrected frame.</li>
+  <li>The laptop checks every pixel against the Python model, saves the frame as an image, and sends the next one.</li>
+</ol>
+<table>
+  <tr><th>Quantity</th><th>Value</th><th>Status</th></tr>
+  <tr><td>FPGA processing time per frame</td><td>256×256 + 4 = 65,540 clocks = 0.66 ms, about 1,526 frames per second</td><td>measured on the board, identical for all 200 frames</td></tr>
+  <tr><td>Laptop link time per frame</td><td>131,073 bytes each way at 200 kB/s = about 0.66 s each way</td><td>calculated from the baud rate</td></tr>
+  <tr><td>Whole loop</td><td>0.74 frames per second (1.33 s per frame), limited by USB-UART, not by the FPGA</td><td>measured on the board</td></tr>
+  <tr><td>Correctness</td><td>on the board: 200 frames, 13,107,200 pixels, 0 wrong; in simulation: 2 test frames including 286 pixels clamped to 0 or 65,535, 0 wrong</td><td>board and simulation</td></tr>
+  <tr><td>Timing at 100 MHz</td><td>met, worst slack +1.581 ns</td><td>Vivado 2026.1</td></tr>
+  <tr><td>Resources</td><td>242 LUTs (0.4%), 309 flip-flops, 92 of 135 block RAMs, 1 of 240 DSP slices</td><td>Vivado 2026.1</td></tr>
+</table>
+<p>The FPGA processing time and the link time are reported separately, because the link is about 1,000 times slower than the correction. A camera would feed the FPGA directly, without the laptop link.</p>
+<p><img src="img/stream_frame_100.png" width="600"></p>
+<p class="cap">Figure 7. Measured on the board: frame 100 as the laptop sent it (left) and as the FPGA returned it (right), with the FPGA's own clock count. A video of all 200 frames is in report/stream/stream_side_by_side.mp4.</p>
+
+<h2>6. All six NUC algorithms compared</h2>
+<p>On this data, two-point NUC with the safeguard (the version on the FPGA) removes the most fixed-pattern noise: 68% less than raw, and 95% less column striping. The adaptive methods leave dark ghost trails behind moving bats.</p>
+<p>All six were run in software (Python, laptop) on the same 200 frames and 256×256 crop, with the senior team's default settings. Residual FPN is the fixed pattern left after correction, as a % of the image's 1–99 percentile range; it is measured on the median over time of frames 100–199, so moving bats drop out and the fixed pattern stays. Lower is better.</p>
+<table>
+  <tr><th>Algorithm</th><th>Type</th><th>Residual FPN</th><th>Column stripes</th><th>Laptop time per frame</th><th>What is visible</th></tr>
+  <tr><td>Raw, no NUC</td><td>–</td><td>0.414%</td><td>0.377%</td><td>–</td><td>vertical stripes, brightness gradient</td></tr>
+  <tr><td><b>Two-point + safeguard (on FPGA)</b></td><td>calibrate once, then fixed table</td><td><b>0.133%</b></td><td><b>0.019%</b></td><td>5.0 ms</td><td>clean</td></tr>
+  <tr><td>Two-point, original code</td><td>calibrate once</td><td>1.318%</td><td>0.110%</td><td>4.9 ms</td><td>broken patch where gains reached 207</td></tr>
+  <tr><td>Multi-segment</td><td>calibrate once</td><td>0.452%</td><td>0.412%</td><td>15.7 ms</td><td>stripes remain: its gains are per row</td></tr>
+  <tr><td>LMS standard</td><td>updates every frame</td><td>0.469%</td><td>0.041%</td><td>3.3 ms</td><td>ghost trails</td></tr>
+  <tr><td>LMS adaptive</td><td>updates every frame</td><td>0.469%</td><td>0.041%</td><td>6.2 ms</td><td>same as standard at default settings</td></tr>
+  <tr><td>LMS gated</td><td>updates every frame</td><td>1.682%</td><td>0.307%</td><td>6.7 ms</td><td>ghost trails</td></tr>
+  <tr><td>Constant-statistics</td><td>updates every frame</td><td>1.786%</td><td>0.426%</td><td>1.6 ms</td><td>strong ghost trails</td></tr>
+</table>
+<p><img src="img/bench_grid.png" width="600"></p>
+<p class="cap">Figure 6. Frame 100 after each algorithm, each scaled to its own 1–99 percentile range.</p>
+<p class="cap">Laptop times include the one-off calibration for the calibrate-once methods and were measured while a large download ran, so they are indicative only. LMS adaptive equals LMS standard here because, with pixel values scaled to 0–1, the local variance (about 10⁻⁴) leaves its step size at its maximum. The residual-FPN measure is our own definition, not a published standard.</p>
+
+<h2>7. CLAHE</h2>
+<p>CLAHE now runs on the FPGA, after NUC. On the board, all 200 streamed frames came back identical, pixel for pixel, to OpenCV's CLAHE (13,107,200 pixels, 0 different), and NUC plus CLAHE took 164,239 clocks = 1.642 ms per frame of FPGA time: 609 frames per second, 20 times the 30 fps requirement.</p>
+<p>CLAHE (contrast-limited adaptive histogram equalisation) splits the frame into tiles, equalises each tile's histogram with a clip limit so noise is not amplified, and blends the four nearest tiles' mappings for each pixel so no tile edges show. It runs after NUC, on the corrected frame.</p>
+<table>
+  <tr><th>Measured on the laptop (OpenCV 5.0, clip limit 2.0, 8×8 tiles)</th><th>Time per frame</th><th>Frames per second</th></tr>
+  <tr><td>256×256, 16-bit NUC output</td><td>1.60 ms</td><td>624</td></tr>
+  <tr><td>256×256, reduced to 8-bit</td><td>0.06 ms</td><td>16,852</td></tr>
+  <tr><td>640×512, 16-bit raw</td><td>1.99 ms</td><td>503</td></tr>
+</table>
+<p>The 16-bit case is about 27 times slower because each tile's histogram has 65,536 bins instead of 256. On 8-bit frames of this size the laptop's CPU is faster than the FPGA (0.06 ms against 1.64 ms); the FPGA's gain is that NUC and CLAHE run beside the sensor, at a fixed 1.64 ms per frame, with no PC.</p>
+<p>The FPGA runs CLAHE in three passes over the frame held in block RAM; the clock counts below were measured on the board and were the same for all 200 frames. The design uses 667 LUTs, 646 flip-flops, 114 of 135 block RAMs and 5 DSP slices, with timing met at 100 MHz (+0.671 ns slack). Four copies of the tiles' tables, which let pass 3 read four tiles in one clock, take most of the block RAM. Running pass 1 of the next frame during pass 3 of the current one would cut the time to about 1 ms per frame (estimate, not built).</p>
+<table>
+  <tr><th>Pass</th><th>What the FPGA does</th><th>Clocks per frame</th><th>Time per frame</th></tr>
+  <tr><td>1</td><td>NUC, 16-bit to 8-bit, and the histogram of each of the 64 tiles, 1 pixel per clock</td><td>65,544</td><td>0.655 ms</td></tr>
+  <tr><td>2</td><td>Clip each histogram, spread the excess, and turn its running sum into a 256-entry table: 64 tiles × 518 clocks</td><td>33,152</td><td>0.332 ms</td></tr>
+  <tr><td>3</td><td>Blend the 4 nearest tiles' tables and round half to even, 1 pixel per clock</td><td>65,543</td><td>0.655 ms</td></tr>
+  <tr><td><b>Total</b></td><td>NUC + CLAHE, measured on the board</td><td><b>164,239</b></td><td><b>1.642 ms (609 fps)</b></td></tr>
+</table>
+<p><img src="img/clahe_frame_100.png" width="600"></p>
+<p class="cap">Figure 8. Measured on the board, frame 100: raw input, after NUC (8-bit), and the FPGA's NUC+CLAHE output, identical to OpenCV's CLAHE. On this sky scene CLAHE mainly lifts the faint background texture. A video of all 200 frames is in report/stream_clahe/stream_side_by_side.mp4.</p>
+
+<h2>8. Calibration on the FPGA</h2>
+<p>Calibration still runs on the laptop; moving it onto the FPGA is the next design step. The two-point method needs every pixel's full history, which does not fit in the FPGA's on-chip memory.</p>
+<p>Two-point calibration as written keeps 200 frames, sorts each pixel's 200 readings and averages a dark and a bright slice of them. For 256×256 pixels that is 200 × 65,536 × 2 bytes = 26 MB, against 0.6 MB of on-chip block RAM, so the frames must go to the board's 128 MiB DDR2 memory.</p>
+<table>
+  <tr><th>Option</th><th>What the FPGA does</th><th>Memory</th><th>Trade-off</th></tr>
+  <tr><td>A. Two-point, as on the laptop</td><td>Store 200 frames in DDR2, sort each pixel's readings, compute gain and offset</td><td>26 MB in DDR2</td><td>Same result and quality as today; needs a DDR2 memory controller and a sorter, the largest piece of work</td></tr>
+  <tr><td>B. Constant-statistics</td><td>Update each pixel's running mean and spread with every frame; correct as (raw − mean) / spread</td><td>about 3 Mb on-chip for 256×256</td><td>Calibrates continuously with no laptop step and fits on-chip; on this data it left the strongest ghost trails</td></tr>
+  <tr><td>C. LMS (standard)</td><td>Update gain and offset every frame towards a blurred copy of the frame</td><td>gains and offsets on-chip, plus a 41-line buffer for the blur</td><td>Calibrates continuously, removes 89% of column stripes; leaves ghost trails; the blur is a bigger block</td></tr>
+</table>
+<p>Open question for the professor: should calibration on the FPGA reproduce today's two-point result (option A), or is a method that calibrates continuously (B or C) preferred?</p>
+
+<div class="keep">
+<h2>9. Limitations and next steps</h2>
+<p>NUC and CLAHE are proven on the board with streamed frames; calibration on the FPGA and a faster input link are what remain.</p>
+<table>
+  <tr><th>Limitation today</th><th>Next step</th></tr>
+  <tr><td>Frames reach the FPGA from the laptop over USB-UART</td><td>Done for 200 frames; next, a direct camera interface or Ethernet</td></tr>
+  <tr><td>USB-UART carries about 1 frame per second, far below the FPGA's speed</td><td>Report FPGA processing time and link time separately; Ethernet (100 Mb/s on the board) would carry about 95 frames/s of 256×256</td></tr>
+  <tr><td>Calibration runs on the laptop</td><td>Build calibration on the FPGA (option chosen in Section 8)</td></tr>
+  <tr><td>CLAHE takes 1.64 ms per frame in three passes run one after another</td><td>Overlap the passes of consecutive frames (about 1 ms per frame, estimate)</td></tr>
+  <tr><td>Only two-point correction is on the FPGA</td><td>Add the other algorithms one at a time, with the same streaming test</td></tr>
+  <tr><td>Results come from one BU-TIV sequence (bats against the sky)</td><td>Repeat on a second sequence with more scene motion</td></tr>
+</table>
+</div>
+
+</body>
+</html>
