@@ -14,3 +14,8 @@ fpga/out/
 .Xil/
 *.jou
 *.backup.log
+
+# Old report drafts (superseded by docs/Thermal_NUC_on_FPGA_Report.pdf), kept on the laptop only
+docs/NUC_FPGA_Draft_All6.pdf
+docs/NUC_FPGA_Report_2page.pdf
+docs/NUC_FPGA_Timing_Report.pdf
