@@ -169,8 +169,8 @@ thermal-nuc-fpga/
 ├── docs/                  everything we handed in, plus the results
 │   ├── Thermal_NUC_on_FPGA_Report.pdf   main report for the professor (9 pages)
 │   ├── WORK DONE TILL NOW .pdf          handover: the whole story, with a glossary (8 pages)
-│   ├── NUC_FPGA_Report.docx             Word version of the main report
-│   ├── *.html                           sources of the reports (edit these, then print to PDF)
+│   ├── NUC_FPGA_Report.html             source of the main report (edit, then print to PDF)
+│   ├── Handover_NUC_FPGA.html           source of the handover PDF
 │   ├── img/                             figures: board photos, diagrams, screenshots
 │   ├── stream/, stream_clahe/           board results: per-frame timing (json), frames, videos
 │   ├── bench/                           results of the 6-algorithm comparison
