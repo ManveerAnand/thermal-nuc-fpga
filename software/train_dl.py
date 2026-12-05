@@ -22,9 +22,10 @@ from hybrmamba import HybrMamba
 from stripe_aware import StripeAware
 
 WEIGHTS = Path(__file__).parent / "weights"
-CONFIG = {  # reduced from the papers so they train on a laptop CPU; see the module docstrings
+DEV = "cuda" if torch.cuda.is_available() else "cpu"
+CONFIG = {  # Stripe-Aware reduced to train on a laptop CPU; HybrMamba at paper size, trained on a Colab GPU
     "stripe_aware": dict(make=lambda: StripeAware(c4=32, c=16), crop=64, batch=8, lr=2e-4, bad=False),
-    "hybrmamba": dict(make=lambda: HybrMamba(c=32, blocks=4, n=8), crop=48, batch=8, lr=4e-4, bad=True),
+    "hybrmamba": dict(make=lambda: HybrMamba(c=60, blocks=6, n=8), crop=64, batch=16, lr=4e-4, bad=True),
 }
 
 
@@ -70,7 +71,7 @@ def train(name, iters):
     torch.manual_seed(0)
     rng = np.random.default_rng(100)  # not one of the test seeds
     frames = (load_clip()[:100] - LO) / (HI - LO)
-    net = cfg["make"]()
+    net = cfg["make"]().to(DEV)
     opt = (torch.optim.Adam if name == "stripe_aware" else torch.optim.AdamW)(net.parameters(), cfg["lr"])
     warm = int(0.3 * iters) if name == "hybrmamba" else 0
     sched = torch.optim.lr_scheduler.LambdaLR(
@@ -85,7 +86,7 @@ def train(name, iters):
             clean = clean[..., ::-1, :]  # flips keep stripes as columns, so no 90 degree turns
         clean = np.ascontiguousarray(clean)
         noisy, stripes = damage(clean, rng, cfg["bad"])
-        y, x, st = (torch.from_numpy(v).float() for v in (noisy, clean, stripes))
+        y, x, st = (torch.from_numpy(v).float().to(DEV) for v in (noisy, clean, stripes))
         if name == "stripe_aware":
             loss = StripeAware.loss(net, y, x, st)
         else:
@@ -99,24 +100,24 @@ def train(name, iters):
         if (it + 1) % 100 == 0:
             print(f"{name} {it + 1}/{iters} loss {np.mean(run[-100:]):.5f}  {time.time() - t0:.0f}s", flush=True)
     WEIGHTS.mkdir(exist_ok=True)
-    torch.save(net.state_dict(), WEIGHTS / f"{name}.pt")
+    torch.save({k: v.cpu() for k, v in net.state_dict().items()}, WEIGHTS / f"{name}.pt")
     return net
 
 
 def load(name):
     net = CONFIG[name]["make"]()
-    net.load_state_dict(torch.load(WEIGHTS / f"{name}.pt"))
-    return net.eval()
+    net.load_state_dict(torch.load(WEIGHTS / f"{name}.pt", map_location="cpu"))
+    return net.to(DEV).eval()
 
 
 @torch.no_grad()
 def run_frames(net, frames):
     """frames in raw counts [n,H,W] -> (output in 0..1 units, ms per frame)."""
-    x = torch.from_numpy((frames - LO) / (HI - LO)).float()[:, None]
+    x = torch.from_numpy((frames - LO) / (HI - LO)).float()[:, None].to(DEV)
     out, t = [], []
     for f in x:
         t0 = time.perf_counter()
-        out.append(net(f[None])[0, 0].numpy())
+        out.append(net(f[None])[0, 0].cpu().numpy())  # .cpu() waits for the GPU, so the time is real
         t.append(time.perf_counter() - t0)
     return np.stack(out).astype(np.float64), 1e3 * min(t)
 
