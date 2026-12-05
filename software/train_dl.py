@@ -25,7 +25,7 @@ WEIGHTS = Path(__file__).parent / "weights"
 DEV = "cuda" if torch.cuda.is_available() else "cpu"
 CONFIG = {  # Stripe-Aware reduced to train on a laptop CPU; HybrMamba at paper size, trained on a Colab GPU
     "stripe_aware": dict(make=lambda: StripeAware(c4=32, c=16), crop=64, batch=8, lr=2e-4, bad=False),
-    "hybrmamba": dict(make=lambda: HybrMamba(c=60, blocks=6, n=8), crop=64, batch=16, lr=4e-4, bad=True),
+    "hybrmamba": dict(make=lambda: HybrMamba(c=60, blocks=6, n=8), crop=48, batch=8, lr=4e-4, bad=True)  # 8x64 nearly fills a 16 GB T4,
 }
 
 
@@ -99,8 +99,9 @@ def train(name, iters):
         run.append(loss.item())
         if (it + 1) % 100 == 0:
             print(f"{name} {it + 1}/{iters} loss {np.mean(run[-100:]):.5f}  {time.time() - t0:.0f}s", flush=True)
-    WEIGHTS.mkdir(exist_ok=True)
-    torch.save({k: v.cpu() for k, v in net.state_dict().items()}, WEIGHTS / f"{name}.pt")
+        if (it + 1) % 1000 == 0 or it + 1 == iters:  # also mid-run, so a dropped Colab session keeps the last save
+            WEIGHTS.mkdir(exist_ok=True)
+            torch.save({k: v.cpu() for k, v in net.state_dict().items()}, WEIGHTS / f"{name}.pt")
     return net
 
 
