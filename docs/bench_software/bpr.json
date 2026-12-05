@@ -3,127 +3,188 @@
   "bad_pixels": 328,
   "no correction": {
    "k": null,
-   "psnr": 20.239605612824732,
+   "psnr": 20.240313095400655,
    "found_pct": 0.0,
    "good_px_changed_per_frame": 0.0,
-   "rmse_bad_px_counts": 1512.569879962011,
+   "rmse_bad_px_counts": 1512.4471316760946,
    "rmse_good_px_counts": 0.0,
-   "ms": 0.04336000001785578,
-   "cal_s": null
+   "ms": 0.012134999997215346,
+   "cal_s": null,
+   "psnr_std": 0.006688907508230811
   },
   "median everywhere": {
    "k": null,
-   "psnr": 35.40711634900899,
+   "psnr": 35.40025869387476,
    "found_pct": 100.0,
    "good_px_changed_per_frame": 65208.0,
-   "rmse_bad_px_counts": 27.714127549927646,
-   "rmse_good_px_counts": 18.608747001709247,
-   "ms": 0.5933299999014707,
-   "cal_s": null
-  },
-  "detect, one frame (3 sigma)": {
-   "k": 3,
-   "psnr": 29.769474575678846,
-   "found_pct": 100.0,
-   "good_px_changed_per_frame": 2904.0,
-   "rmse_bad_px_counts": 39.89557177905405,
-   "rmse_good_px_counts": 35.69838295871437,
-   "ms": 3.8464549999844166,
-   "cal_s": null
+   "rmse_bad_px_counts": 27.280761179102054,
+   "rmse_good_px_counts": 18.62673849908923,
+   "ms": 0.22473333325857917,
+   "cal_s": null,
+   "psnr_std": 0.007232605864369944
   },
   "detect, one frame": {
-   "k": 30,
-   "psnr": 33.716968673427,
+   "k": 30.0,
+   "psnr": 33.70322957213207,
    "found_pct": 100.0,
-   "good_px_changed_per_frame": 816.05,
-   "rmse_bad_px_counts": 34.52127823821791,
-   "rmse_good_px_counts": 22.599561934189584,
-   "ms": 3.6731600001076004,
-   "cal_s": null
+   "good_px_changed_per_frame": 817.4833333333332,
+   "rmse_bad_px_counts": 34.50810160363433,
+   "rmse_good_px_counts": 22.635903086004586,
+   "ms": 2.291910000349162,
+   "cal_s": null,
+   "psnr_std": 0.019283519752408086
   },
-  "detect, 100 frames (3 sigma)": {
-   "k": 3,
-   "psnr": 46.75774825272288,
+  "detect, one frame (3 sigma)": {
+   "k": 3.0,
+   "psnr": 29.76420831978793,
    "found_pct": 100.0,
-   "good_px_changed_per_frame": 1988.0,
-   "rmse_bad_px_counts": 25.69647522075101,
-   "rmse_good_px_counts": 4.725954589679309,
-   "ms": 1.4729399999851012,
-   "cal_s": 0.7905156000015268
+   "good_px_changed_per_frame": 2906.7166666666667,
+   "rmse_bad_px_counts": 40.06492026521978,
+   "rmse_good_px_counts": 35.71922998146601,
+   "ms": 2.255045000250296,
+   "cal_s": null,
+   "psnr_std": 0.007865649612207171
   },
   "detect, 100 frames": {
-   "k": 20,
-   "psnr": 55.709265624675616,
+   "k": 20.0,
+   "psnr": 55.88543319936496,
    "found_pct": 100.0,
    "good_px_changed_per_frame": 0.0,
-   "rmse_bad_px_counts": 25.4819375707966,
+   "rmse_bad_px_counts": 24.97313534865061,
    "rmse_good_px_counts": 0.0,
-   "ms": 1.2214399999720627,
-   "cal_s": 1.424062900001445
+   "ms": 1.0852049999812152,
+   "cal_s": 0.502584266665508,
+   "psnr_std": 0.13033834657310656
+  },
+  "detect, 100 frames (3 sigma)": {
+   "k": 3.0,
+   "psnr": 46.74245984069129,
+   "found_pct": 100.0,
+   "good_px_changed_per_frame": 1996.3333333333333,
+   "rmse_bad_px_counts": 25.298227969088003,
+   "rmse_good_px_counts": 4.746223382828997,
+   "ms": 0.934534999881483,
+   "cal_s": 0.5314524999945812,
+   "psnr_std": 0.018607867966728243
+  },
+  "HybrMamba": {
+   "k": null,
+   "psnr": 31.236957446894564,
+   "found_pct": null,
+   "good_px_changed_per_frame": null,
+   "rmse_bad_px_counts": 128.41177299265348,
+   "rmse_good_px_counts": 28.83773437085095,
+   "ms": 7478.689866664354,
+   "cal_s": null,
+   "psnr_std": 0.05711090860308046
+  },
+  "Wang et al. 3D network": {
+   "k": null,
+   "psnr": 40.134696606735154,
+   "found_pct": null,
+   "good_px_changed_per_frame": null,
+   "rmse_bad_px_counts": 122.06173205358873,
+   "rmse_good_px_counts": 6.554529355450636,
+   "ms": 4336.45930000057,
+   "cal_s": null,
+   "psnr_std": 0.08695404169465591
   }
  },
  "weak": {
   "bad_pixels": 328,
   "no correction": {
    "k": null,
-   "psnr": 40.362085128050694,
+   "psnr": 40.64501229842938,
    "found_pct": 0.0,
    "good_px_changed_per_frame": 0.0,
-   "rmse_bad_px_counts": 149.13908429186037,
+   "rmse_bad_px_counts": 144.40724409310175,
    "rmse_good_px_counts": 0.0,
-   "ms": 0.017924999883689452,
-   "cal_s": null
+   "ms": 0.019893333228537813,
+   "cal_s": null,
+   "psnr_std": 0.22345573942404295
   },
   "median everywhere": {
    "k": null,
-   "psnr": 35.4513797039367,
+   "psnr": 35.45264348296434,
    "found_pct": 100.0,
    "good_px_changed_per_frame": 65208.0,
-   "rmse_bad_px_counts": 24.814387177111787,
-   "rmse_good_px_counts": 18.533781063682095,
-   "ms": 0.22659000005660346,
-   "cal_s": null
-  },
-  "detect, one frame (3 sigma)": {
-   "k": 3,
-   "psnr": 29.77157343668417,
-   "found_pct": 98.96341463414635,
-   "good_px_changed_per_frame": 2895.75,
-   "rmse_bad_px_counts": 40.029604351517804,
-   "rmse_good_px_counts": 35.68894872382191,
-   "ms": 3.167530000064289,
-   "cal_s": null
+   "rmse_bad_px_counts": 24.211389081089084,
+   "rmse_good_px_counts": 18.535020710015186,
+   "ms": 0.26393666679117206,
+   "cal_s": null,
+   "psnr_std": 0.0032268701008370472
   },
   "detect, one frame": {
-   "k": 30,
-   "psnr": 33.675173562893875,
-   "found_pct": 76.40243902439025,
-   "good_px_changed_per_frame": 811.5,
-   "rmse_bad_px_counts": 46.292899642671436,
-   "rmse_good_px_counts": 22.604245839827726,
-   "ms": 3.191789999982575,
-   "cal_s": null
+   "k": 30.0,
+   "psnr": 33.66919708283219,
+   "found_pct": 74.59349593495935,
+   "good_px_changed_per_frame": 811.8000000000001,
+   "rmse_bad_px_counts": 46.75151300212418,
+   "rmse_good_px_counts": 22.61537080457721,
+   "ms": 2.9219850000420897,
+   "cal_s": null,
+   "psnr_std": 0.004232061174854757
   },
-  "detect, 100 frames (3 sigma)": {
-   "k": 3,
-   "psnr": 46.773766301803164,
-   "found_pct": 100.0,
-   "good_px_changed_per_frame": 1990.0,
-   "rmse_bad_px_counts": 25.378331610464627,
-   "rmse_good_px_counts": 4.7246087816493665,
-   "ms": 1.1820300000181305,
-   "cal_s": 1.383130700000038
+  "detect, one frame (3 sigma)": {
+   "k": 3.0,
+   "psnr": 29.766487352597977,
+   "found_pct": 99.02947154471543,
+   "good_px_changed_per_frame": 2896.5,
+   "rmse_bad_px_counts": 39.34675741580906,
+   "rmse_good_px_counts": 35.71378677861279,
+   "ms": 2.7779433335429835,
+   "cal_s": null,
+   "psnr_std": 0.0037288568102226247
   },
   "detect, 100 frames": {
-   "k": 20,
-   "psnr": 55.709265624675616,
+   "k": 20.0,
+   "psnr": 55.88543319936496,
    "found_pct": 100.0,
    "good_px_changed_per_frame": 0.0,
-   "rmse_bad_px_counts": 25.4819375707966,
+   "rmse_bad_px_counts": 24.97313534865061,
    "rmse_good_px_counts": 0.0,
-   "ms": 1.1658199999146746,
-   "cal_s": 1.445643300001393
+   "ms": 0.9104350002113885,
+   "cal_s": 0.2038029999966966,
+   "psnr_std": 0.13033834657310656
+  },
+  "detect, 100 frames (3 sigma)": {
+   "k": 3.0,
+   "psnr": 46.75562419389152,
+   "found_pct": 100.0,
+   "good_px_changed_per_frame": 1990.0,
+   "rmse_bad_px_counts": 25.09551777238922,
+   "rmse_good_px_counts": 4.743469733132401,
+   "ms": 0.9652950000599958,
+   "cal_s": 0.18178196666607013,
+   "psnr_std": 0.024376204827539986
+  },
+  "HybrMamba": {
+   "k": null,
+   "psnr": 32.27888320125573,
+   "found_pct": null,
+   "good_px_changed_per_frame": null,
+   "rmse_bad_px_counts": 30.40728236817426,
+   "rmse_good_px_counts": 26.73806093959716,
+   "ms": 7314.255633328382,
+   "cal_s": null,
+   "psnr_std": 0.0030238474012318707
+  },
+  "Wang et al. 3D network": {
+   "k": null,
+   "psnr": 49.65553348251396,
+   "found_pct": null,
+   "good_px_changed_per_frame": null,
+   "rmse_bad_px_counts": 12.708004153454004,
+   "rmse_good_px_counts": 3.5144893843020895,
+   "ms": 3903.5301666590385,
+   "cal_s": null,
+   "psnr_std": 0.033240135232274315
   }
  },
- "flagged_in_recorded_clip_at_10_sigma": 1
+ "flagged_in_recorded_clip_at_10_sigma": 1,
+ "test_seeds": [
+  2,
+  3,
+  4
+ ]
 }

@@ -125,7 +125,7 @@ def main():
     try:  # networks
         import torch
         from train_dl import load, run_frames
-        torch.set_num_threads(16)
+        torch.set_num_threads(8)
         net = load("hybrmamba")
         for (kind, seed), (noisy, mask) in noisy_all.items():
             out, ms = run_frames(net, noisy[ev])
@@ -135,7 +135,7 @@ def main():
                 tiles.append((f"{kind}: HybrMamba", out[10]))
     except (ImportError, FileNotFoundError) as e:
         print("HybrMamba skipped:", e)
-    w = wang_outputs({f"{k}_{s}": seven(n, ev) for (k, s), (n, _) in noisy_all.items()})
+    w = wang_outputs({f"{k}_{s}": seven(n, ev) for (k, s), (n, _) in noisy_all.items()}, "bpr")
     if w is not None:
         for (kind, seed), (noisy, mask) in noisy_all.items():
             out = w[f"{kind}_{seed}"] * (HI - LO) + LO

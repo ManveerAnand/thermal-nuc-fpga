@@ -173,7 +173,7 @@ NETS = ["Stripe-Aware Attention", "HybrMamba"]  # ours, trained by train_dl.py; 
 WANG = "Wang et al. 3D network"
 
 
-def wang_outputs(stacks):
+def wang_outputs(stacks, tag):
     """stacks: {key: [n,7,H,W] raw counts} -> {key: [n,H,W] in 0..1}, ms. None if TensorFlow or the model is missing."""
     py = ROOT / ".venv-tf/Scripts/python.exe"
     if not (py.exists() and (ROOT / "external/BPNUC-OS3DNet/model").exists()):
@@ -182,11 +182,16 @@ def wang_outputs(stacks):
     cache = Path(__file__).parent / "cache"
     cache.mkdir(exist_ok=True)
     # their test code divides 8-bit images by 255, so the model expects 0..1: clip like an 8-bit image would
-    np.savez(cache / "wang_in.npz", **{k: np.clip((v - LO) / (HI - LO), 0, 1) for k, v in stacks.items()})
+    src, dst = cache / f"wang_{tag}_in.npz", cache / f"wang_{tag}_out.npz"  # tag: two benches can run at once
+    if dst.exists():  # shortcut: assumes the test inputs did not change since; delete cache/ after changing degrade()
+        old = dict(np.load(dst))
+        if all(k in old for k in stacks):
+            print("Wang et al.: reusing", dst.name)
+            return old
+    np.savez(src, **{k: np.clip((v - LO) / (HI - LO), 0, 1) for k, v in stacks.items()})
     import subprocess
-    subprocess.run([str(py), str(Path(__file__).with_name("run_wang.py")), str(cache / "wang_in.npz"),
-                    str(cache / "wang_out.npz")], check=True)
-    return dict(np.load(cache / "wang_out.npz"))
+    subprocess.run([str(py), str(Path(__file__).with_name("run_wang.py")), str(src), str(dst)], check=True)
+    return dict(np.load(dst))
 
 
 def seven(frames, idx):
@@ -223,7 +228,21 @@ def main():
     for c in cases:
         record("No correction", "default", c, test_in[c][100 + ev])
 
+    # progress is saved after every method, so a crash (e.g. out of memory) does not lose the finished ones
+    import pickle
+    ck, done, lr_ms = Path(__file__).parent / "cache/nuc_progress.pkl", set(), None
+    if ck.exists():
+        acc, pics, done, lr_ms = pickle.loads(ck.read_bytes())
+        print("resuming after:", sorted(done), flush=True)
+
+    def save(stage):
+        done.add(stage)
+        ck.parent.mkdir(exist_ok=True)
+        ck.write_bytes(pickle.dumps((acc, pics, done, lr_ms)))
+
     for name, (fn, default, grid) in METHODS.items():
+        if name in done:
+            continue
         best = (-np.inf, None)
         for combo in itertools.product(*grid.values()):
             p = dict(zip(grid, combo))
@@ -243,25 +262,27 @@ def main():
                 record(name, setting, c, runs[0][0][ev], **extra)
             acc[(name, setting, "params")] = p
         print(name, best[1], flush=True)
+        save(name)
 
     name = "Low-Rank Approximation"
-    with ProcessPoolExecutor(6) as pool:
-        tune_ev = np.arange(50, 100, 10)
-        val = {s: np.mean([score_known(low_rank_frames(tune_in[t][tune_ev], s, pool), unit[tune_ev])[0]["psnr"]
-                           for t in known]) for s in LOW_RANK_SIGMAS}
-        best_s = max(val, key=val.get)
-        for setting, s in (("default", LOW_RANK_SIGMAS[0]), ("tuned", best_s)):
-            for c in cases:
-                record(name, setting, c, low_rank_frames(test_in[c][100 + ev], s, pool))
-            acc[(name, setting, "params")] = {"sigma": s}
-    x = np.clip((test_in[("low", TEST_SEEDS[0])][100] - LO) / (HI - LO), 0, 1)  # timed alone, after the pool closed
-    dt = []
-    for _ in range(3):
-        t0 = time.perf_counter()
-        low_rank_nuc(x, best_s)
-        dt.append(time.perf_counter() - t0)
-    lr_ms = 1e3 * min(dt)
-    print(name, best_s, {k: round(v, 2) for k, v in val.items()}, flush=True)
+    if name not in done:
+        with ProcessPoolExecutor(2) as pool:  # 2 workers: each needs ~1.5 GB of RAM
+            tune_ev = np.arange(50, 100, 10)
+            val = {s: np.mean([score_known(low_rank_frames(tune_in[t][tune_ev], s, pool), unit[tune_ev])[0]["psnr"]
+                               for t in known]) for s in LOW_RANK_SIGMAS}
+            best_s = max(val, key=val.get)
+            for c in cases:  # tuned setting only; the default (sigma = 1) was clearly worse when tuning
+                record(name, "tuned", c, low_rank_frames(test_in[c][100 + ev], best_s, pool))
+            acc[(name, "tuned", "params")] = {"sigma": best_s, "tuning_psnr": {str(k): float(v) for k, v in val.items()}}
+        x = np.clip((test_in[("low", TEST_SEEDS[0])][100] - LO) / (HI - LO), 0, 1)  # timed alone, after the pool closed
+        dt = []
+        for _ in range(3):
+            t0 = time.perf_counter()
+            low_rank_nuc(x, best_s)
+            dt.append(time.perf_counter() - t0)
+        lr_ms = 1e3 * min(dt)
+        print(name, best_s, {k: round(v, 2) for k, v in val.items()}, flush=True)
+        save(name)
 
     # networks: no settings to tune, trained on frames 0-99 (ours) or by the authors (Wang)
     try:
@@ -269,31 +290,34 @@ def main():
         from train_dl import load, run_frames
         torch.set_num_threads(16)
         for name, key in zip(NETS, ("stripe_aware", "hybrmamba")):
+            if name in done:
+                continue
             net = load(key)
             for c in cases:
                 out, ms = run_frames(net, test_in[c][100 + ev])
                 record(name, "tuned", c, out, **({"ms": ms, "cal_s": None} if c == ("low", TEST_SEEDS[0]) else {}))
             print(name, "done", flush=True)
+            save(name)
     except (ImportError, FileNotFoundError) as e:
         print("networks skipped:", e)
-    w = wang_outputs({f"{t}_{s}": seven(test_in[(t, s)], 100 + ev) for t, s in cases})
+    w = None if WANG in done else wang_outputs({f"{t}_{s}": seven(test_in[(t, s)], 100 + ev) for t, s in cases}, "nuc")
     if w is not None:
         for t, s in cases:
             record(WANG, "tuned", (t, s), w[f"{t}_{s}"],
                    **({"ms": float(w[f"{t}_{s}__ms"]), "cal_s": None} if (t, s) == ("low", TEST_SEEDS[0]) else {}))
+        save(WANG)
 
     runs = {}
     for (n, setting, t), v in acc.items():
         if t == "params":
             runs.setdefault(n, {}).setdefault(setting, {})["params"] = v
             continue
-        mean = {k: float(np.mean([r[k] for r in v])) for k in v[0] if v[0][k] is not None}
+        mean = {k: float(np.mean([r[k] for r in v])) for k in v[0] if k not in ("ms", "cal_s")}
         if len(v) > 1:
             mean["psnr_std"] = float(np.std([r["psnr"] for r in v]))
-        mean.update({k: x for k, x in v[0].items() if k in ("ms", "cal_s")})
+        mean.update({k: x for r in v for k, x in r.items() if k in ("ms", "cal_s")})  # timing: one run only
         runs.setdefault(n, {}).setdefault(setting, {})[t] = mean
-    for s in ("default", "tuned"):
-        runs["Low-Rank Approximation"][s]["low"].update(ms=lr_ms, cal_s=None)
+    runs["Low-Rank Approximation"]["tuned"]["low"].update(ms=lr_ms, cal_s=None)
     (OUT / "nuc.json").write_text(json.dumps({"meta": meta, "results": runs}, indent=1, default=float))
 
     tests = ["clean"] + known
@@ -314,6 +338,7 @@ def main():
             tiles.append(g)
         tiles += [np.full_like(tiles[0], 255)] * (-len(tiles) % 4)
         cv2.imwrite(str(OUT / f"nuc_{t}.png"), np.vstack([np.hstack(tiles[i:i + 4]) for i in range(0, len(tiles), 4)]))
+    ck.unlink()  # finished: the next run starts fresh
 
 
 if __name__ == "__main__":
