@@ -1,0 +1,31 @@
+cmake_minimum_required(VERSION 3.20)
+project(thermal_app CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Windows: configure with -DOpenCV_DIR=D:/Tools/opencv/build (see README)
+find_package(OpenCV REQUIRED COMPONENTS core imgproc imgcodecs)
+
+add_library(thermal_core core/pipeline.cpp)
+target_include_directories(thermal_core PUBLIC core)
+target_link_libraries(thermal_core PUBLIC ${OpenCV_LIBS})
+if(MSVC)
+  target_compile_options(thermal_core PRIVATE /W4 /O2)
+endif()
+
+add_executable(thermal_bench tools/bench.cpp)
+target_link_libraries(thermal_bench PRIVATE thermal_core)
+
+# Viewer window. Configure with -DCMAKE_PREFIX_PATH=D:/Tools/Qt/6.8.3/msvc2022_64 (see README)
+find_package(Qt6 COMPONENTS Widgets)
+if(Qt6_FOUND)
+  add_executable(thermal_viewer WIN32 gui/main.cpp)
+  target_link_libraries(thermal_viewer PRIVATE thermal_core Qt6::Widgets)
+  set_target_properties(thermal_viewer PROPERTIES WIN32_EXECUTABLE ON)
+  if(MSVC)
+    target_link_options(thermal_viewer PRIVATE /ENTRY:mainCRTStartup)  # keep plain main()
+  endif()
+else()
+  message(STATUS "Qt 6 not found: building the core and benchmark only")
+endif()

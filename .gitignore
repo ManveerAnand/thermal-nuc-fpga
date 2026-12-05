@@ -27,3 +27,11 @@ docs/NUC_FPGA_Report.docx
 
 # Personal reference material (professor's notes, papers, slides), kept on the laptop only
 FILES_FOR_ME/
+
+# Downloaded third-party code and models (see software/README)
+external/
+.venv-tf/
+software/cache/
+
+# C++ app build output (rebuild with cmake, see app/README.md)
+app/build/

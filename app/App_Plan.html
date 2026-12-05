@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Thermal Camera Application: Plan and Tech Stack</title>
+<style>
+@page{size:A4;margin:12mm 13mm}
+*{box-sizing:border-box}
+body{font-family:"Segoe UI",Arial,sans-serif;font-size:9.8pt;line-height:1.38;color:#1a1a1a;margin:0}
+h1{font-size:17pt;margin:0;color:#0b5d3b}
+h2{font-size:12pt;color:#0b5d3b;border-bottom:1.5px solid #0b5d3b;margin:13px 0 5px;break-after:avoid}
+.sub{color:#555;margin:1px 0 7px}
+p{margin:4px 0}
+.box{border:2px solid #0b5d3b;background:#f2f8f4;padding:6px 10px;margin:6px 0}
+figure{margin:7px 0;break-inside:avoid}
+figcaption{font-size:8.6pt;color:#444;margin-top:3px}
+table{border-collapse:collapse;width:100%;margin:5px 0;font-size:9.2pt;break-inside:avoid}
+th,td{border:1px solid #bbb;padding:3px 6px;text-align:left;vertical-align:top}
+th{background:#e8f2ec}
+ol,ul{margin:3px 0 5px 18px;padding:0}li{margin:2px 0}
+a{color:#0b5d3b}
+svg text{font-family:"Segoe UI",Arial,sans-serif}
+.pair{display:flex;gap:8px}.pair div{flex:1}.pair img{width:100%;display:block;border:1px solid #999}.pair b{font-size:9pt}
+.pb{break-before:page}
+/* mock-up */
+.app{display:flex;border:1px solid #777;font-size:7.6pt;line-height:1.25;background:#d4d4d4;height:106mm}
+.l{width:30mm;background:#e4e4e4;padding:6px}.r{width:40mm;background:#bdbdbd;padding:6px}.m{flex:1;padding:6px;display:flex;flex-direction:column}
+.card{background:#fff;padding:5px;margin-bottom:6px}.btn{background:#ddd;text-align:center;padding:4px;margin:3px 0}
+.view{position:relative;height:75mm;background:#000;display:flex;justify-content:center}.view img,.view svg{position:absolute;height:100%;aspect-ratio:4/3}
+.log{flex:1;background:#fff;margin-top:6px;padding:4px 6px;font-family:Consolas,monospace;font-size:7pt;white-space:pre-line;overflow:hidden}
+.r .card{background:#e6e6e6}.dd{background:#fff;padding:2px 4px;margin:1px 0 4px;display:flex;justify-content:space-between}
+.sl{height:3px;background:#fff;margin:5px 0 7px;position:relative}.sl i{position:absolute;top:-3px;width:3px;height:9px;background:#444}
+.tg{display:flex;justify-content:space-between;margin:3px 0}
+.new{outline:2px solid #d97706}
+</style></head><body>
+
+<h1>Thermal Camera Application: Plan and Tech Stack</h1>
+<div class="sub">Design of Integrated Thermal Imaging Platform, IIIT Vadodara &nbsp;|&nbsp; Manveer Anand &nbsp;|&nbsp; 5 December 2026</div>
+
+<div class="box"><b>Proposal in short</b>
+<ul>
+<li>One desktop application in <b>C++17 + OpenCV + Qt 6</b>. It follows the screen design already shown in the review slides.</li>
+<li>Our algorithms run on the <b>live raw data of the ERNEST 6</b>: first on a laptop, then the same code on a small Jetson board next to the camera.</li>
+<li>Work can start now on recorded thermal video. When the camera arrives, we change only the input.</li>
+</ul></div>
+
+<h2>1. Where can our algorithm run?</h2>
+<p>The requirement is to run the algorithm on the sensor. From the public documents, the ERNEST 6 sends raw 16-bit frames over USB. Bad pixel removal, shutter or shutterless correction and contrast control are done by the manufacturer's software library (SDK) on the connected computer [1, 2]. I found no mention of loading our own code into the camera. This should be confirmed with Senssight. The closest options are A and B below.</p>
+<p>The Demokit gives raw data too. Its proxy board reads the sensor's 14-bit digital output (640×480, up to 60 fps). A FullScale FPGA board (FPGA-A2) can add their own FPN correction and BPR, and a USB3 board sends the video to the PC [7]. So both cameras can give us a raw feed.</p>
+
+<figure>
+<svg viewBox="0 0 720 262" width="100%">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0L8,4L0,8z" fill="#333"/></marker></defs>
+<g font-size="12" stroke-width="1.5">
+<rect x="4" y="30" width="165" height="92" fill="#f6e3e3" stroke="#a33"/>
+<text x="86" y="50" text-anchor="middle" font-weight="700">ERNEST 6 camera</text>
+<text x="86" y="69" text-anchor="middle">ATTO640D, 640×480</text>
+<text x="86" y="86" text-anchor="middle">built-in shutter</text>
+<text x="86" y="108" text-anchor="middle" fill="#a33" font-weight="700">runs its own firmware</text>
+<line x1="169" y1="76" x2="276" y2="76" stroke="#333" marker-end="url(#a)"/>
+<text x="222" y="54" text-anchor="middle" font-size="11">USB 2.0</text><text x="222" y="69" text-anchor="middle" font-size="11">raw 16-bit, 60 fps</text>
+<text x="222" y="93" text-anchor="middle" font-size="11">36.9 MB/s</text>
+<rect x="280" y="30" width="265" height="92" fill="#e3f2e8" stroke="#0b5d3b" stroke-width="2.5"/>
+<text x="412" y="50" text-anchor="middle" font-weight="700">A. Laptop, then Jetson beside the camera</text>
+<text x="412" y="71" text-anchor="middle">BPR → NUC → contrast → zoom → reticle</text>
+<text x="412" y="89" text-anchor="middle">our C++ code</text>
+<text x="412" y="110" text-anchor="middle" fill="#0b5d3b" font-weight="700">proposed first</text>
+<line x1="545" y1="76" x2="606" y2="76" stroke="#333" marker-end="url(#a)"/>
+<rect x="610" y="46" width="106" height="60" fill="#fff" stroke="#333"/>
+<text x="663" y="72" text-anchor="middle" font-weight="700">Screen,</text><text x="663" y="89" text-anchor="middle" font-weight="700">recording</text>
+
+<rect x="4" y="160" width="165" height="92" fill="#eef" stroke="#447"/>
+<text x="86" y="181" text-anchor="middle" font-weight="700">Demokit sensor</text>
+<text x="86" y="200" text-anchor="middle">ATTO640D-04W</text><text x="86" y="217" text-anchor="middle">+ proxy board, 14-bit raw</text>
+<text x="86" y="239" text-anchor="middle" fill="#555">waiting for import licence</text>
+<line x1="169" y1="206" x2="276" y2="206" stroke="#333" marker-end="url(#a)"/>
+<rect x="280" y="160" width="265" height="92" fill="#eef" stroke="#447"/>
+<text x="412" y="181" text-anchor="middle" font-weight="700">B. FPGA board beside the sensor</text>
+<text x="412" y="202" text-anchor="middle">NUC + CLAHE in hardware</text>
+<text x="412" y="220" text-anchor="middle">(Demokit FPGA-A2, or our own design)</text>
+<text x="412" y="241" text-anchor="middle" fill="#447" font-weight="700">when the Demokit arrives</text>
+<path d="M545,206H663V110" fill="none" stroke="#333" marker-end="url(#a)"/>
+</g></svg>
+<figcaption><b>Figure 1.</b> The same algorithms in two places. 640 × 480 pixels × 2 bytes × 60 frames = 36.9 MB/s. The ERNEST 6 cannot be plugged directly into our Nexys A7, because the USB port of that board supports only a keyboard or a mouse [3].</figcaption>
+</figure>
+
+<h2>2. Tech stack</h2>
+<table>
+<tr><th style="width:17%">Part</th><th style="width:23%">Choice</th><th>Reason</th></tr>
+<tr><td>Algorithms</td><td>C++17 + OpenCV</td><td>The manufacturer's SDK is also C++, with an OpenCV sample app [4], and our existing viewer code is C++/OpenCV. Our Python Adaptive LMS needs <b>44 to 50 ms</b> per 640×480 frame on my laptop (Ryzen 7 7840HS). At 60 fps we have only <b>16.7 ms</b> for everything.</td></tr>
+<tr><td>Screens and buttons</td><td>Qt 6</td><td>Qt is also C++, so the video goes from the algorithm to the screen inside one program. Runs on Windows, Linux (also ARM) and Android [5].</td></tr>
+<tr><td>Camera input</td><td>Senssight SDK</td><td>Gives the raw frame and controls the shutter. Free with the camera [2].</td></tr>
+<tr><td>Small computer</td><td>Jetson Orin series</td><td>Senssight tested on a Jetson Orin NX, and reports that a <b>Raspberry Pi 4 or 5 is too slow</b> for the ERNEST 6 [2]. The older Jetson Nano in our slides stops at JetPack 4.6 [6], while the datasheet example uses JetPack 6.2 [1].</td></tr>
+<tr><td>Object detection</td><td>Small YOLO model, on the Jetson</td><td>Last step, optional in the contract. To be chosen after we have our own recorded data.</td></tr>
+</table>
+<p><b>Change from the earlier plan:</b> the old viewer's notes mention Flutter for the screens. Flutter also works, but it uses a second language (Dart) and every video frame must cross from C++ to Dart. I suggest Flutter only if a phone app is the main goal. The algorithm part stays separate from the screens, so this can still be changed later.</p>
+
+<h2 class="pb">3. What the application will look like</h2>
+<figure>
+<div class="app">
+<div class="l"><div style="font-size:11pt;margin-bottom:6px">GUI APP</div>
+<div class="card"><div class="btn">Open folder</div></div>
+<div class="card"><div class="dd" style="background:#eee"><b>ERNEST 6</b><span>FPGA</span></div>Status: waiting<br>Source: recorded<div class="btn">Go Live</div></div>
+<div class="card new">Shutter:<div class="btn">Correct now</div></div>
+<div class="card">Recording:<div class="btn">Start Recording</div><span class="new">raw + corrected</span></div></div>
+<div class="m"><div class="view"><img src="plan_img/raw_640x480.png" alt="Recorded thermal frame with bats and trees">
+<svg viewBox="0 0 640 480"><g stroke="#ff3b30" stroke-width="2" fill="none"><circle cx="345" cy="225" r="34"/><path d="M290,225H330M360,225H400M345,170V210M345,240V280"/></g><g stroke="#fff" stroke-opacity=".16"><path d="M160,0V480M320,0V480M480,0V480M0,120H640M0,240H640M0,360H640"/></g><text x="10" y="22" fill="#ff3b30" font-size="16">X: 345  Y: 225</text><text x="630" y="22" text-anchor="end" fill="#ff3b30" font-size="16">frame 100</text></svg></div>
+<div class="log">Opened folder: davis_seq2_camB
+Size 640×480, 16-bit
+Algorithm: none (raw view)</div></div>
+<div class="r"><div class="card"><b>General</b><br>Algorithm<div class="dd"><span>None (raw)</span><span>▾</span></div>Polarity<div class="dd"><span>White-hot</span><span>▾</span></div>Color mapping<div class="dd"><span>Grey</span><span>▾</span></div>
+<div class="new" style="padding:2px">View<div class="dd"><span>Raw | Corrected | Both</span></div></div>
+Zoom<div class="sl"><i style="left:0"></i></div>Brightness<div class="sl"><i style="left:50%"></i></div>Contrast<div class="sl"><i style="left:50%"></i></div>
+<div class="tg"><span>Histogram equalization</span><b>off</b></div><div class="tg"><span>Edge enhancement</span><b>off</b></div><div class="tg"><span>Object detection</span><b>off</b></div></div>
+<div class="card"><b>Overlay</b><div class="tg"><span>Reticle: circle + cross</span><b>on</b></div><div class="tg"><span>Text</span><b>on</b></div><div class="tg"><span>Grid</span><b>on</b></div></div></div>
+</div>
+<figcaption><b>Figure 2.</b> Design drawing, <b>not a working program yet</b>. The layout is from Figures 11 and 12 of the review slides, filled with a real recorded frame (BU-TIV dataset). Orange boxes are my three additions: a shutter correction button, a raw/corrected view, and saving both versions while recording.</figcaption>
+</figure>
+
+<h2>4. Which NUC should be the default?</h2>
+<p>I ran our Adaptive LMS on the full 640×480 picture. It slowly treats things that do not move as noise and removes them. After 100 frames only <b>45% of the fine detail in the trees</b> was left. A person standing still in front of a fixed security camera could fade in the same way.</p>
+<figure><div class="pair"><div><b>Raw frame 100</b><img src="plan_img/raw_640x480.png" alt="Raw frame, trees sharp"></div><div><b>After Adaptive LMS: trees are blurred</b><img src="plan_img/lms_640x480.png" alt="LMS output, trees blurred"></div></div>
+<figcaption><b>Figure 3.</b> Same recorded frame, same brightness scale, fixed camera. Detail = standard deviation after removing a Gaussian blur (σ = 2), measured in the tree area. Our earlier LMS scores came from a centre crop with mostly sky, so they did not show this.</figcaption></figure>
+<p><b>Proposal:</b> use the <b>shutter correction as default</b>. The ERNEST 6 has a shutter, and a closed shutter is a uniform scene that contains no objects. The cost is a short pause in the video at each correction [2]. Keep the scene-based methods in the "Algorithm" list for moving cameras, such as a drone.</p>
+
+<h2 class="pb">5. Work plan</h2>
+<table>
+<tr><th style="width:20%">When</th><th>Work</th><th style="width:33%">Finished when</th></tr>
+<tr><td><b>1. Now to delivery</b><br>(expected last week of December)</td><td>Application on recorded video: open folder, BPR, NUC, polarity, colour, zoom, brightness, contrast, histogram equalization, edge enhancement, reticle and overlays, recording, log.</td><td>A 640×480 recording plays through all steps, and we have measured the time of each step.</td></tr>
+<tr><td><b>2. First two weeks with the camera</b></td><td>"Go Live" with the ERNEST 6. Shutter correction. Record our own raw data.</td><td>Live corrected video, shown next to the manufacturer's own correction of the same scene.</td></tr>
+<tr><td><b>3. Until mid February</b></td><td>Boresight offset, saved settings, fixes after your review.</td><td>GUI prototype with live preview, reticle control and logging (Milestone II item).</td></tr>
+<tr><td><b>4. Mid February to March</b></td><td>Same code on the Jetson. Object detection if time allows.</td><td>Test report with speed (fps) and power at 640×480 (Milestone III item).</td></tr>
+<tr><td><b>5. When the Demokit arrives</b></td><td>FPGA as a second input in the same application.</td><td>FPGA output and application output compared on the same frames.</td></tr>
+</table>
+<p>The existing viewer already has folder loading, bad pixel correction, contrast, polarity, colour maps, reticle, grid and recording. We still have to build NUC, zoom, edge enhancement, the Qt screens and the camera input. <b>Main risk:</b> we have not yet measured our algorithms in C++. This is the first thing to test in step 1. If 60 fps is too much, the camera also has a 30 fps option (33.3 ms per frame) [1].</p>
+
+<h2>6. Questions</h2>
+<p><b>For you, Sir</b></p>
+<ol>
+<li>You mentioned the sensor has two channels. Do you mean the two cameras (ERNEST 6 and Demokit, "Device A / Device B" in the screen design), raw and corrected video, or the sensor's analog and digital outputs [8]?</li>
+<li>By "on the sensor", do you mean on the live data of the ERNEST 6 with a Jetson beside it (A), on an FPGA beside it (B), or inside the camera itself?</li>
+<li>Is a desktop application enough, or is a phone/tablet application also needed?</li>
+<li>Do we have a Jetson board, and which model? Do we have a blackbody (a plate with a known temperature) for two-point calibration?</li>
+</ol>
+<p><b>For the makers (Senssight, FullScale)</b></p>
+<ol>
+<li>Can customer code run inside the ERNEST 6?</li>
+<li>Can the FPGA-A2 processing be switched off to get pure raw data, and can we load our own design on it?</li>
+<li>Which processing option did we order: _N, _SL, _SL+ or _R1?</li>
+<li>Is the raw frame from the SDK completely uncorrected? Can we open and close the shutter from our own code?</li>
+<li>Can we get the SDK and its manual before the camera is delivered? They ask for our operating system and board at the time of order [1].</li>
+</ol>
+
+<h2>Sources</h2>
+<p style="font-size:8.8pt">
+[1] <a href="https://www.axiomoptics.com/wp-content/uploads/2025/04/DS_Ernest6_rev2.0_web.pdf">ERNEST 6 datasheet, rev 2.0</a>.
+[2] <a href="https://senssight.com/faq/">Senssight FAQ</a>: SDK functions, raw frame, shutter control, Jetson and Raspberry Pi tests.
+[3] <a href="https://digilent.com/reference/programmable-logic/nexys-a7/reference-manual">Nexys A7 reference manual</a>, section 7, USB HID Host.
+[4] <a href="https://www.axiomoptics.com/products/ernest-6-vga-lwir-thermal-camera/">Axiom Optics, ERNEST 6 product page</a>.
+[5] <a href="https://doc.qt.io/qt-6/supported-platforms.html">Qt 6 supported platforms</a>.
+[6] <a href="https://developer.nvidia.com/embedded/jetpack-archive">NVIDIA JetPack archive</a>.
+[7] FullScale: <a href="https://fullscale-labs.com/product/k613d/">K613-D proxy board</a>, <a href="https://fullscale-labs.com/product/fpga-a2/">FPGA-A2</a>, <a href="https://fullscale-labs.com/product/usb3-a3/">USB3-A3</a>.
+[8] <a href="https://www.lynred.com/sites/default/files/2026-06/R2_Atto640D-04%20-%20Atto640D-04W_2025.pdf">Lynred ATTO640D-04/04+/04W datasheet</a>.
+Milestones, screen design and delivery dates: project review slides (20261202.pdf). LMS speed and Figure 3: measured on 101 frames of BU-TIV Davis 2008, sequence 2, camera B (640×512, cropped to 640×480).</p>
+</body></html>
